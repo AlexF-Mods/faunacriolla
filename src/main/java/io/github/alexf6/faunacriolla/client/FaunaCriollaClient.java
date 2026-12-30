@@ -1,10 +1,14 @@
 package io.github.alexf6.faunacriolla.client;
 
 import io.github.alexf6.faunacriolla.FaunaCriollaMod;
+import io.github.alexf6.faunacriolla.client.model.CaimanModel;
 import io.github.alexf6.faunacriolla.client.model.ChiguiroModel;
 import io.github.alexf6.faunacriolla.client.model.CondorModel;
+import io.github.alexf6.faunacriolla.client.model.JaguarModel;
+import io.github.alexf6.faunacriolla.client.model.ManatiModel;
 import io.github.alexf6.faunacriolla.client.model.OsoAnteojosModel;
 import io.github.alexf6.faunacriolla.client.model.RanaDardoModel;
+import io.github.alexf6.faunacriolla.client.model.TucanModel;
 import io.github.alexf6.faunacriolla.client.renderer.FolkMobRenderer;
 import io.github.alexf6.faunacriolla.client.renderer.PoisonDartRenderer;
 import io.github.alexf6.faunacriolla.entity.ModEntities;
@@ -13,6 +17,7 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
 import net.minecraft.resources.Identifier;
+import net.minecraft.util.Mth;
 
 /**
  * Inicializador cliente de Fauna Criolla: registra capas geométricas 3D y renderizadores de entidades.
@@ -26,12 +31,21 @@ public class FaunaCriollaClient implements ClientModInitializer {
     private static final Identifier RANA_BLUE_TEX = FaunaCriollaMod.id("textures/entity/rana_dardo_blue.png");
     private static final Identifier RANA_RED_TEX = FaunaCriollaMod.id("textures/entity/rana_dardo_red.png");
 
+    private static final Identifier JAGUAR_TEX = FaunaCriollaMod.id("textures/entity/jaguar.png");
+    private static final Identifier TUCAN_TEX = FaunaCriollaMod.id("textures/entity/tucan.png");
+    private static final Identifier CAIMAN_TEX = FaunaCriollaMod.id("textures/entity/caiman.png");
+    private static final Identifier MANATI_TEX = FaunaCriollaMod.id("textures/entity/manati.png");
+
     @Override
     public void onInitializeClient() {
         ModelLayerRegistry.registerModelLayer(ChiguiroModel.LAYER, ChiguiroModel::createBodyLayer);
         ModelLayerRegistry.registerModelLayer(OsoAnteojosModel.LAYER, OsoAnteojosModel::createBodyLayer);
         ModelLayerRegistry.registerModelLayer(CondorModel.LAYER, CondorModel::createBodyLayer);
         ModelLayerRegistry.registerModelLayer(RanaDardoModel.LAYER, RanaDardoModel::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(JaguarModel.LAYER, JaguarModel::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(TucanModel.LAYER, TucanModel::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(CaimanModel.LAYER, CaimanModel::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(ManatiModel.LAYER, ManatiModel::createBodyLayer);
         ModelLayerRegistry.registerModelLayer(PoisonDartRenderer.LAYER, PoisonDartRenderer::createLayer);
 
         EntityRendererRegistry.register(ModEntities.CHIGUIRO, ctx -> new FolkMobRenderer<>(
@@ -53,6 +67,28 @@ public class FaunaCriollaClient implements ClientModInitializer {
                     default -> RANA_GOLD_TEX;
                 },
                 (entity, state) -> state.variant = entity.getVariant()
+        ));
+
+        EntityRendererRegistry.register(ModEntities.JAGUAR, ctx -> new FolkMobRenderer<>(
+                ctx, new JaguarModel(ctx.bakeLayer(JaguarModel.LAYER)), 0.6F,
+                state -> JAGUAR_TEX,
+                (entity, state) -> {
+                    state.sitting = entity.isInSittingPose();
+                    state.crouching = entity.isCrouchingToPounce();
+                }
+        ));
+        EntityRendererRegistry.register(ModEntities.TUCAN, ctx -> new FolkMobRenderer<>(
+                ctx, new TucanModel(ctx.bakeLayer(TucanModel.LAYER)), 0.25F,
+                state -> TUCAN_TEX,
+                (entity, state) -> state.sitting = entity.isInSittingPose()
+        ));
+        EntityRendererRegistry.register(ModEntities.CAIMAN, ctx -> new FolkMobRenderer<>(
+                ctx, new CaimanModel(ctx.bakeLayer(CaimanModel.LAYER)), 0.7F,
+                state -> CAIMAN_TEX,
+                (entity, state) -> state.rollAngle = entity.rollAngle(Mth.frac(state.ageInTicks))
+        ));
+        EntityRendererRegistry.register(ModEntities.MANATI, ctx -> new FolkMobRenderer<>(
+                ctx, new ManatiModel(ctx.bakeLayer(ManatiModel.LAYER)), 0.8F, MANATI_TEX
         ));
 
         EntityRendererRegistry.register(ModEntities.POISON_DART, PoisonDartRenderer::new);

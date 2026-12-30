@@ -1,0 +1,49 @@
+{
+  "display": {
+    "icon": {
+      "id": "faunacriolla:condor_feather"
+    },
+    "title": {
+      "translate": "advancements.faunacriolla.root.title"
+    },
+    "description": {
+      "translate": "advancements.faunacriolla.root.description"
+    },
+    "frame": "task",
+    "background": "minecraft:block/moss_block",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "seen": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:type_specific/player": {
+              "looking_at": {
+                "minecraft:entity_type": [
+                  "faunacriolla:chiguiro",
+                  "faunacriolla:oso_anteojos",
+                  "faunacriolla:condor",
+                  "faunacriolla:rana_dardo",
+                  "faunacriolla:jaguar",
+                  "faunacriolla:tucan",
+                  "faunacriolla:caiman",
+                  "faunacriolla:manati"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "seen"
+    ]
+  ]
+}

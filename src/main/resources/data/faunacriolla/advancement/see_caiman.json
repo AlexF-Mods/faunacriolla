@@ -1,0 +1,39 @@
+{
+  "parent": "faunacriolla:root",
+  "display": {
+    "icon": {
+      "id": "faunacriolla:caiman_spawn_egg"
+    },
+    "title": {
+      "translate": "advancements.faunacriolla.see_caiman.title"
+    },
+    "description": {
+      "translate": "advancements.faunacriolla.see_caiman.description"
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "seen": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:type_specific/player": {
+              "looking_at": {
+                "minecraft:entity_type": "faunacriolla:caiman"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "seen"
+    ]
+  ]
+}

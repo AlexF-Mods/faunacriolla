@@ -4,6 +4,7 @@ import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
 import net.minecraft.core.BlockPos;
 import net.minecraft.tags.BiomeTags;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
@@ -11,6 +12,7 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.SpawnPlacementTypes;
 import net.minecraft.world.entity.SpawnPlacements;
+import net.minecraft.world.entity.animal.AgeableWaterCreature;
 import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.biome.Biomes;
@@ -41,6 +43,14 @@ public final class ModSpawns {
                 Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, ModSpawns::checkHighlandBirdSpawnRules);
         SpawnPlacements.register(ModEntities.RANA_DARDO, SpawnPlacementTypes.ON_GROUND,
                 Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Animal::checkAnimalSpawnRules);
+        SpawnPlacements.register(ModEntities.JAGUAR, SpawnPlacementTypes.ON_GROUND,
+                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Animal::checkAnimalSpawnRules);
+        SpawnPlacements.register(ModEntities.TUCAN, SpawnPlacementTypes.ON_GROUND,
+                Heightmap.Types.MOTION_BLOCKING, ModSpawns::checkCanopyBirdSpawnRules);
+        SpawnPlacements.register(ModEntities.CAIMAN, SpawnPlacementTypes.ON_GROUND,
+                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, ModSpawns::checkRiverFaunaSpawnRules);
+        SpawnPlacements.register(ModEntities.MANATI, SpawnPlacementTypes.IN_WATER,
+                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, AgeableWaterCreature::checkSurfaceAgeableWaterCreatureSpawnRules);
     }
 
     private static void registerBiomes() {
@@ -65,6 +75,25 @@ public final class ModSpawns {
                 BiomeSelectors.tag(BiomeTags.IS_JUNGLE),
                 MobCategory.CREATURE, ModEntities.RANA_DARDO, 12, 2, 4
         );
+        BiomeModifications.addSpawn(
+                BiomeSelectors.tag(BiomeTags.IS_JUNGLE),
+                MobCategory.CREATURE, ModEntities.JAGUAR, 6, 1, 1
+        );
+        BiomeModifications.addSpawn(
+                BiomeSelectors.tag(BiomeTags.IS_JUNGLE),
+                MobCategory.CREATURE, ModEntities.TUCAN, 20, 1, 3
+        );
+        BiomeModifications.addSpawn(
+                BiomeSelectors.tag(BiomeTags.IS_RIVER)
+                        .or(BiomeSelectors.includeByKey(Biomes.SWAMP, Biomes.MANGROVE_SWAMP)),
+                MobCategory.CREATURE, ModEntities.CAIMAN, 8, 1, 2
+        );
+        BiomeModifications.addSpawn(
+                BiomeSelectors.tag(BiomeTags.IS_RIVER)
+                        .or(BiomeSelectors.includeByKey(
+                                Biomes.MANGROVE_SWAMP, Biomes.WARM_OCEAN, Biomes.LUKEWARM_OCEAN)),
+                MobCategory.WATER_CREATURE, ModEntities.MANATI, 2, 1, 2
+        );
     }
 
     private static boolean checkRiverFaunaSpawnRules(
@@ -78,6 +107,17 @@ public final class ModSpawns {
         boolean validGround = below.is(Blocks.GRASS_BLOCK) || below.is(Blocks.SAND)
                 || below.is(Blocks.MUD) || below.is(Blocks.CLAY) || below.is(Blocks.DIRT);
         return validGround && level.getRawBrightness(pos, 0) > 8 && Mob.checkMobSpawnRules(type, level, reason, pos, random);
+    }
+
+    /** Como los loros: también sobre hojas y troncos. */
+    private static boolean checkCanopyBirdSpawnRules(
+            EntityType<? extends Mob> type,
+            ServerLevelAccessor level,
+            EntitySpawnReason reason,
+            BlockPos pos,
+            RandomSource random
+    ) {
+        return level.getBlockState(pos.below()).is(BlockTags.PARROTS_SPAWNABLE_ON) && level.getRawBrightness(pos, 0) > 8;
     }
 
     private static boolean checkHighlandBirdSpawnRules(

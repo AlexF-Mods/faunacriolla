@@ -6,6 +6,12 @@ Fabric, Minecraft 26.3, Java 25. Fauna nativa colombiana. Hay que tenerlo en cli
 - **Oso de anteojos (`oso_anteojos`)**: neutral, en montañas y laderas. Come bayas dulces, panales y bambú, y defiende a sus crías.
 - **Cóndor de los Andes (`condor`)**: planea en círculos sobre las cumbres y muda **plumas de cóndor**, que reparan élitros con clic derecho y sirven para fabricar flechas.
 - **Rana dardo venenosa (`rana_dardo`)**: selvas, tres colores. Envenena al contacto sin sigilo. Con un frasco se le extrae **toxina** y con una flecha se impregna un **dardo tóxico**.
+- **Jaguar (`jaguar`)**: solitario, en selvas. Acecha agazapado y salta sobre gallinas, conejos, cerdos y chigüiros. Se domestica con carne o pescado; domesticado sigue y defiende a su dueño y **hace brillar a los monstruos cercanos**.
+- **Tucán (`tucan`)**: selvas. Se domestica con fruta, incluidas las de `gastronomia`. Con la vida completa, a cambio de otra fruta suelta **semillas** (cacao, melón, calabaza, brotes de selva y, rara vez, antorchiflor) cada 2 minutos.
+- **Caimán (`caiman`)**: ríos, pantanos y manglares. En tierra no molesta, pero **ataca a quien nada** a menos de 10 bloques y lo hunde girando; salir del agua lo detiene. Suelta **escamas**.
+- **Manatí (`manati`)**: ríos, manglares y océanos cálidos. Con pasto marino, algas o nenúfares da **Respiración acuática** (1 min) y **Gracia del delfín** (30 s) a quien lo alimenta y a los que nadan cerca, una vez por minuto.
+
+Hay un logro por observar cada animal, uno por verlos todos y otros por domesticar, alimentar al manatí y fabricar las botas.
 
 ## Recetas
 
@@ -14,6 +20,7 @@ Fabric, Minecraft 26.3, Java 25. Fauna nativa colombiana. Hay que tenerlo en cli
 | 6 flechas | pedernal, palo y pluma de cóndor (en columna) |
 | 3 dardos tóxicos | toxina, pluma de cóndor y palo |
 | 4 dardos tóxicos | toxina y 4 flechas |
+| Botas de caimán | 4 escamas de caimán, en cuadrado de 2×2. Aceleran el nado y se reparan con escamas |
 
 ## Configuración
 
@@ -22,6 +29,10 @@ Fabric, Minecraft 26.3, Java 25. Fauna nativa colombiana. Hay que tenerlo en cli
 | Clave | Por defecto | Rango | Qué hace |
 |---|---|---|---|
 | `chiguiroAuraRadius` | `6.0` | 2–24 | Radio del aura del chigüiro, en bloques |
+| `jaguarSenseRadius` | `16` | 4–32 | Distancia a la que un jaguar domesticado señala monstruos, en bloques |
+| `caimanAmbushesSwimmers` | `true` | `true` / `false` | Si el caimán ataca a los jugadores que nadan cerca |
+
+Lo que come cada animal y lo que cazan el jaguar y el caimán se cambia con un datapack: etiquetas de ítem `faunacriolla:jaguar_food`, `tucan_food`, `caiman_food` y `manati_food`, y de entidad `faunacriolla:jaguar_prey` y `caiman_prey`.
 
 ## Viene de `mitosyfauna`
 
@@ -36,3 +47,5 @@ Este contenido estaba en `mitosyfauna` 1.x. Los mundos guardados con los ids vie
 ## Licencia
 
 CC0-1.0.
+
+Los sonidos del jaguar, el tucán, el caimán y el manatí se generaron con IA (Stable Audio 3 Small SFX, mediante SFX Forge); no son grabaciones.

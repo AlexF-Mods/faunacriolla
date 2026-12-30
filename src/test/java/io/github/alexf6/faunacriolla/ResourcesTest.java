@@ -3,6 +3,8 @@ package io.github.alexf6.faunacriolla;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import java.io.IOException;
 import java.nio.file.Files;
@@ -56,6 +58,37 @@ class ResourcesTest {
     void everyBlockDropsSomething() throws IOException {
         for (Path file : jsonFiles(ASSETS.resolve("blockstates"))) {
             assertTrue(Files.exists(ROOT.resolve("data/" + ID + "/loot_table/blocks/" + file.getFileName())), file.toString());
+        }
+    }
+
+    @Test
+    void everySoundHasItsFileAndSubtitle() throws IOException {
+        JsonObject sounds = JsonParser.parseString(Files.readString(ASSETS.resolve("sounds.json"))).getAsJsonObject();
+        Set<String> texts = keys(ASSETS.resolve("lang/en_us.json"));
+        for (String event : sounds.keySet()) {
+            JsonObject sound = sounds.getAsJsonObject(event);
+            assertTrue(texts.contains(sound.get("subtitle").getAsString()), event);
+            for (JsonElement file : sound.getAsJsonArray("sounds")) {
+                String path = file.getAsString().replace(ID + ":", "");
+                assertTrue(Files.exists(ASSETS.resolve("sounds/" + path + ".ogg")), path);
+            }
+        }
+    }
+
+    @Test
+    void everyAdvancementHasTextsAndAnExistingParent() throws IOException {
+        Path folder = ROOT.resolve("data/" + ID + "/advancement");
+        Set<String> texts = keys(ASSETS.resolve("lang/en_us.json"));
+        for (Path file : jsonFiles(folder)) {
+            JsonObject advancement = JsonParser.parseString(Files.readString(file)).getAsJsonObject();
+            JsonObject display = advancement.getAsJsonObject("display");
+            for (String text : List.of("title", "description")) {
+                assertTrue(texts.contains(display.getAsJsonObject(text).get("translate").getAsString()), file.toString());
+            }
+            if (advancement.has("parent")) {
+                String parent = advancement.get("parent").getAsString().replace(ID + ":", "");
+                assertTrue(Files.exists(folder.resolve(parent + ".json")), file + " -> " + parent);
+            }
         }
     }
 

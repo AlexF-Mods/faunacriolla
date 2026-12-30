@@ -16,6 +16,7 @@ import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.SpawnEggItem;
+import net.minecraft.world.item.equipment.ArmorType;
 
 import java.util.List;
 import java.util.function.Function;
@@ -30,12 +31,20 @@ public final class ModItems {
     public static final Item DART_TOXIN = registerSimple("dart_toxin");
     public static final Item POISON_DART = register("poison_dart",
             p -> new FolkLoreItem(p.stacksTo(16), "item.faunacriolla.poison_dart.desc", ItemAbilities::usePoisonDart));
+    public static final Item CAIMAN_SCALE = registerSimple("caiman_scale");
+    public static final Item CAIMAN_BOOTS = register("caiman_boots", p -> new FolkLoreItem(
+            p.humanoidArmor(CaimanArmor.MATERIAL, ArmorType.BOOTS).attributes(CaimanArmor.bootsAttributes()),
+            "item.faunacriolla.caiman_boots.desc"));
 
     // Huevos generadores
     public static final Item CHIGUIRO_SPAWN_EGG = registerSpawnEgg("chiguiro_spawn_egg", ModEntities.CHIGUIRO);
     public static final Item OSO_ANTEOJOS_SPAWN_EGG = registerSpawnEgg("oso_anteojos_spawn_egg", ModEntities.OSO_ANTEOJOS);
     public static final Item CONDOR_SPAWN_EGG = registerSpawnEgg("condor_spawn_egg", ModEntities.CONDOR);
     public static final Item RANA_DARDO_SPAWN_EGG = registerSpawnEgg("rana_dardo_spawn_egg", ModEntities.RANA_DARDO);
+    public static final Item JAGUAR_SPAWN_EGG = registerSpawnEgg("jaguar_spawn_egg", ModEntities.JAGUAR);
+    public static final Item TUCAN_SPAWN_EGG = registerSpawnEgg("tucan_spawn_egg", ModEntities.TUCAN);
+    public static final Item CAIMAN_SPAWN_EGG = registerSpawnEgg("caiman_spawn_egg", ModEntities.CAIMAN);
+    public static final Item MANATI_SPAWN_EGG = registerSpawnEgg("manati_spawn_egg", ModEntities.MANATI);
 
     public static final ResourceKey<CreativeModeTab> TAB_KEY = ResourceKey.create(
             Registries.CREATIVE_MODE_TAB,
@@ -45,15 +54,20 @@ public final class ModItems {
     private static final List<Item> MATERIAL_ITEMS = List.of(
             CONDOR_FEATHER,
             DART_TOXIN,
-            POISON_DART
+            POISON_DART,
+            CAIMAN_SCALE
     );
     private static final List<Item> SPAWN_EGG_ITEMS = List.of(
             CHIGUIRO_SPAWN_EGG,
             OSO_ANTEOJOS_SPAWN_EGG,
             CONDOR_SPAWN_EGG,
-            RANA_DARDO_SPAWN_EGG
+            RANA_DARDO_SPAWN_EGG,
+            JAGUAR_SPAWN_EGG,
+            TUCAN_SPAWN_EGG,
+            CAIMAN_SPAWN_EGG,
+            MANATI_SPAWN_EGG
     );
-    private static final List<Item> ALL_ITEMS = Stream.of(MATERIAL_ITEMS, SPAWN_EGG_ITEMS)
+    private static final List<Item> ALL_ITEMS = Stream.of(MATERIAL_ITEMS, List.of(CAIMAN_BOOTS), SPAWN_EGG_ITEMS)
             .flatMap(List::stream)
             .toList();
 
@@ -94,6 +108,9 @@ public final class ModItems {
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.SPAWN_EGGS)
                 .register(tab -> SPAWN_EGG_ITEMS.forEach(tab::accept));
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.COMBAT)
-                .register(tab -> tab.accept(POISON_DART));
+                .register(tab -> {
+                    tab.accept(POISON_DART);
+                    tab.accept(CAIMAN_BOOTS);
+                });
     }
 }

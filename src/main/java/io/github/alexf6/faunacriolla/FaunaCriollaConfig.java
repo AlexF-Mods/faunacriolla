@@ -16,17 +16,22 @@ import net.fabricmc.loader.api.FabricLoader;
  * <p>
  * Estas opciones vivían en {@code config/mitosyfauna.json}: una clave que falte aquí toma el valor que tuviera allí.
  */
-public record FaunaCriollaConfig(double chiguiroAuraRadius) {
+public record FaunaCriollaConfig(
+        double chiguiroAuraRadius,
+        int jaguarSenseRadius,
+        boolean caimanAmbushesSwimmers
+) {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
     private static final String FILE_NAME = "faunacriolla.json";
     private static final String LEGACY_FILE_NAME = "mitosyfauna.json";
 
     public FaunaCriollaConfig {
         chiguiroAuraRadius = Double.isFinite(chiguiroAuraRadius) ? Math.clamp(chiguiroAuraRadius, 2.0, 24.0) : 6.0;
+        jaguarSenseRadius = Math.clamp(jaguarSenseRadius, 4, 32);
     }
 
     public static FaunaCriollaConfig defaults() {
-        return new FaunaCriollaConfig(6.0);
+        return new FaunaCriollaConfig(6.0, 16, true);
     }
 
     public static FaunaCriollaConfig get() {
@@ -92,10 +97,14 @@ public record FaunaCriollaConfig(double chiguiroAuraRadius) {
     /** Claves tal como vienen en el JSON; {@code null} si faltan. */
     private static final class Raw {
         Double chiguiroAuraRadius;
+        Integer jaguarSenseRadius;
+        Boolean caimanAmbushesSwimmers;
 
         FaunaCriollaConfig over(FaunaCriollaConfig base) {
             return new FaunaCriollaConfig(
-                    chiguiroAuraRadius != null ? chiguiroAuraRadius : base.chiguiroAuraRadius);
+                    chiguiroAuraRadius != null ? chiguiroAuraRadius : base.chiguiroAuraRadius,
+                    jaguarSenseRadius != null ? jaguarSenseRadius : base.jaguarSenseRadius,
+                    caimanAmbushesSwimmers != null ? caimanAmbushesSwimmers : base.caimanAmbushesSwimmers);
         }
     }
 }

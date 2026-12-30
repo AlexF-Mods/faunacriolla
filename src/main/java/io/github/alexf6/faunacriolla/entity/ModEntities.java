@@ -44,6 +44,38 @@ public final class ModEntities {
                     .clientTrackingRange(8)
     );
 
+    public static final EntityType<JaguarEntity> JAGUAR = register(
+            "jaguar",
+            EntityType.Builder.of(JaguarEntity::new, MobCategory.CREATURE)
+                    .sized(0.95F, 0.95F)
+                    .eyeHeight(0.8F)
+                    .clientTrackingRange(10)
+    );
+
+    public static final EntityType<TucanEntity> TUCAN = register(
+            "tucan",
+            EntityType.Builder.of(TucanEntity::new, MobCategory.CREATURE)
+                    .sized(0.5F, 0.65F)
+                    .eyeHeight(0.5F)
+                    .clientTrackingRange(8)
+    );
+
+    public static final EntityType<CaimanEntity> CAIMAN = register(
+            "caiman",
+            EntityType.Builder.of(CaimanEntity::new, MobCategory.CREATURE)
+                    .sized(1.2F, 0.55F)
+                    .eyeHeight(0.4F)
+                    .clientTrackingRange(8)
+    );
+
+    public static final EntityType<ManatiEntity> MANATI = register(
+            "manati",
+            EntityType.Builder.of(ManatiEntity::new, MobCategory.WATER_CREATURE)
+                    .sized(1.4F, 1.0F)
+                    .eyeHeight(0.5F)
+                    .clientTrackingRange(8)
+    );
+
     // Dardo tóxico lanzado
     public static final EntityType<PoisonDartEntity> POISON_DART = register(
             "poison_dart",
@@ -66,5 +98,9 @@ public final class ModEntities {
         FabricDefaultAttributeRegistry.register(OSO_ANTEOJOS, OsoAnteojosEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(CONDOR, CondorEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(RANA_DARDO, RanaDardoEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(JAGUAR, JaguarEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(TUCAN, TucanEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(CAIMAN, CaimanEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(MANATI, ManatiEntity.createAttributes());
     }
 }

@@ -5,15 +5,11 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.AgeableMob;
-import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -42,13 +38,12 @@ import java.util.List;
  * Chigüiro (capibara) nativo de los ríos y humedales. Es pacífico, se domestica con caña de azúcar,
  * sandía o manzana, puede sentarse o seguir a su dueño e irradia un aura calmante de regeneración leve.
  */
-public class ChiguiroEntity extends TamableAnimal {
+public class ChiguiroEntity extends CompanionAnimal {
 
     private int auraTickCounter = 0;
 
     public ChiguiroEntity(EntityType<? extends TamableAnimal> entityType, Level level) {
-        super(entityType, level);
-        this.setTame(false, false);
+        super(entityType, level, 3);
     }
 
     public static AttributeSupplier.Builder createAttributes() {
@@ -100,54 +95,8 @@ public class ChiguiroEntity extends TamableAnimal {
     }
 
     @Override
-    public InteractionResult mobInteract(Player player, InteractionHand hand) {
-        ItemStack stack = player.getItemInHand(hand);
-        if (this.level().isClientSide()) {
-            boolean accepts = this.isOwnedBy(player) || this.isTame() || (isFood(stack) && !this.isTame());
-            return accepts ? InteractionResult.CONSUME : InteractionResult.PASS;
-        }
-
-        if (this.isTame()) {
-            if (this.isFood(stack) && this.getHealth() < this.getMaxHealth()) {
-                stack.consume(1, player);
-                this.heal(4.0F);
-                this.level().broadcastEntityEvent(this, (byte) 7);
-                return InteractionResult.SUCCESS;
-            }
-            InteractionResult parentResult = super.mobInteract(player, hand);
-            if (!parentResult.consumesAction() && this.isOwnedBy(player)) {
-                this.setOrderedToSit(!this.isOrderedToSit());
-                this.jumping = false;
-                this.navigation.stop();
-                this.setTarget((LivingEntity) null);
-                return InteractionResult.SUCCESS;
-            }
-            return parentResult;
-        }
-
-        if (this.isFood(stack)) {
-            stack.consume(1, player);
-            if (this.random.nextInt(3) == 0) {
-                this.tame(player);
-                this.navigation.stop();
-                this.setOrderedToSit(true);
-                this.level().broadcastEntityEvent(this, (byte) 7);
-            } else {
-                this.level().broadcastEntityEvent(this, (byte) 6);
-            }
-            return InteractionResult.SUCCESS;
-        }
-
-        return super.mobInteract(player, hand);
-    }
-
-    @Override
     public AgeableMob getBreedOffspring(ServerLevel level, AgeableMob partner) {
-        ChiguiroEntity baby = ModEntities.CHIGUIRO.create(level, EntitySpawnReason.BREEDING);
-        if (baby != null && this.getOwner() instanceof Player ownerPlayer) {
-            baby.tame(ownerPlayer);
-        }
-        return baby;
+        return createTamedBaby(ModEntities.CHIGUIRO, level);
     }
 
     private static PigSoundVariant.PigSoundSet pigSounds() {

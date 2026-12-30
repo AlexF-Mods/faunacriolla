@@ -1,0 +1,32 @@
+{
+  "parent": "faunacriolla:see_caiman",
+  "display": {
+    "icon": {
+      "id": "faunacriolla:caiman_boots"
+    },
+    "title": {
+      "translate": "advancements.faunacriolla.caiman_boots.title"
+    },
+    "description": {
+      "translate": "advancements.faunacriolla.caiman_boots.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "faunacriolla:caiman_boots"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_item"
+    ]
+  ]
+}

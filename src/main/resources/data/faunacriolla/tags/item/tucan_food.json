@@ -1,0 +1,20 @@
+{
+  "values": [
+    "minecraft:melon_slice",
+    "minecraft:sweet_berries",
+    "minecraft:glow_berries",
+    "minecraft:apple",
+    {
+      "id": "gastronomia:lulo",
+      "required": false
+    },
+    {
+      "id": "gastronomia:maracuya",
+      "required": false
+    },
+    {
+      "id": "gastronomia:mango_biche",
+      "required": false
+    }
+  ]
+}

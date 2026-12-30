@@ -17,6 +17,7 @@ public class FaunaCriollaMod implements ModInitializer {
     @Override
     public void onInitialize() {
         FaunaCriollaConfig.load();
+        ModSounds.init();
         ModEntities.init();
         ModItems.init();
         ModSpawns.init();

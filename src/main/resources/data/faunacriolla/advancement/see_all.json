@@ -1,0 +1,174 @@
+{
+  "parent": "faunacriolla:root",
+  "display": {
+    "icon": {
+      "id": "minecraft:spyglass"
+    },
+    "title": {
+      "translate": "advancements.faunacriolla.see_all.title"
+    },
+    "description": {
+      "translate": "advancements.faunacriolla.see_all.description"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "chiguiro": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:type_specific/player": {
+              "looking_at": {
+                "minecraft:entity_type": "faunacriolla:chiguiro"
+              }
+            }
+          }
+        }
+      }
+    },
+    "oso_anteojos": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:type_specific/player": {
+              "looking_at": {
+                "minecraft:entity_type": "faunacriolla:oso_anteojos"
+              }
+            }
+          }
+        }
+      }
+    },
+    "condor": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:type_specific/player": {
+              "looking_at": {
+                "minecraft:entity_type": "faunacriolla:condor"
+              }
+            }
+          }
+        }
+      }
+    },
+    "rana_dardo": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:type_specific/player": {
+              "looking_at": {
+                "minecraft:entity_type": "faunacriolla:rana_dardo"
+              }
+            }
+          }
+        }
+      }
+    },
+    "jaguar": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:type_specific/player": {
+              "looking_at": {
+                "minecraft:entity_type": "faunacriolla:jaguar"
+              }
+            }
+          }
+        }
+      }
+    },
+    "tucan": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:type_specific/player": {
+              "looking_at": {
+                "minecraft:entity_type": "faunacriolla:tucan"
+              }
+            }
+          }
+        }
+      }
+    },
+    "caiman": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:type_specific/player": {
+              "looking_at": {
+                "minecraft:entity_type": "faunacriolla:caiman"
+              }
+            }
+          }
+        }
+      }
+    },
+    "manati": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:type_specific/player": {
+              "looking_at": {
+                "minecraft:entity_type": "faunacriolla:manati"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "chiguiro"
+    ],
+    [
+      "oso_anteojos"
+    ],
+    [
+      "condor"
+    ],
+    [
+      "rana_dardo"
+    ],
+    [
+      "jaguar"
+    ],
+    [
+      "tucan"
+    ],
+    [
+      "caiman"
+    ],
+    [
+      "manati"
+    ]
+  ],
+  "rewards": {
+    "experience": 100
+  }
+}

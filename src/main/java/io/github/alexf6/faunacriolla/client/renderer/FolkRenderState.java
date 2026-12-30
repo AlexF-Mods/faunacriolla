@@ -8,4 +8,11 @@ import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 public class FolkRenderState extends LivingEntityRenderState {
     public int variant = 0;
     public boolean sitting = false;
+    /** Persiguiendo o atacando. */
+    public boolean angry = false;
+    public boolean airborne = false;
+    public boolean swimming = false;
+    public boolean crouching = false;
+    /** Giro sobre el eje del cuerpo, en radianes. */
+    public float rollAngle = 0.0F;
 }

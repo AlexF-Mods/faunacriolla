@@ -50,6 +50,11 @@ public class FolkMobRenderer<T extends Mob, M extends EntityModel<FolkRenderStat
         super.extractRenderState(entity, state, partialTick);
         state.variant = 0;
         state.sitting = false;
+        state.angry = entity.isAggressive();
+        state.airborne = !entity.onGround() && !entity.isInWater();
+        state.swimming = entity.isInWater();
+        state.crouching = false;
+        state.rollAngle = 0.0F;
         if (extraExtractor != null) {
             extraExtractor.accept(entity, state);
         }

@@ -1,0 +1,86 @@
+{
+  "entity.jaguar.ambient": {
+    "subtitle": "subtitles.faunacriolla.jaguar.ambient",
+    "sounds": [
+      "faunacriolla:entity/jaguar/ambient1",
+      "faunacriolla:entity/jaguar/ambient2",
+      "faunacriolla:entity/jaguar/ambient3"
+    ]
+  },
+  "entity.jaguar.hurt": {
+    "subtitle": "subtitles.faunacriolla.jaguar.hurt",
+    "sounds": [
+      "faunacriolla:entity/jaguar/hurt1",
+      "faunacriolla:entity/jaguar/hurt2"
+    ]
+  },
+  "entity.jaguar.death": {
+    "subtitle": "subtitles.faunacriolla.jaguar.death",
+    "sounds": [
+      "faunacriolla:entity/jaguar/death1"
+    ]
+  },
+  "entity.tucan.ambient": {
+    "subtitle": "subtitles.faunacriolla.tucan.ambient",
+    "sounds": [
+      "faunacriolla:entity/tucan/ambient1",
+      "faunacriolla:entity/tucan/ambient2",
+      "faunacriolla:entity/tucan/ambient3"
+    ]
+  },
+  "entity.tucan.hurt": {
+    "subtitle": "subtitles.faunacriolla.tucan.hurt",
+    "sounds": [
+      "faunacriolla:entity/tucan/hurt1",
+      "faunacriolla:entity/tucan/hurt2"
+    ]
+  },
+  "entity.tucan.death": {
+    "subtitle": "subtitles.faunacriolla.tucan.death",
+    "sounds": [
+      "faunacriolla:entity/tucan/death1"
+    ]
+  },
+  "entity.caiman.ambient": {
+    "subtitle": "subtitles.faunacriolla.caiman.ambient",
+    "sounds": [
+      "faunacriolla:entity/caiman/ambient1",
+      "faunacriolla:entity/caiman/ambient2",
+      "faunacriolla:entity/caiman/ambient3"
+    ]
+  },
+  "entity.caiman.hurt": {
+    "subtitle": "subtitles.faunacriolla.caiman.hurt",
+    "sounds": [
+      "faunacriolla:entity/caiman/hurt1",
+      "faunacriolla:entity/caiman/hurt2"
+    ]
+  },
+  "entity.caiman.death": {
+    "subtitle": "subtitles.faunacriolla.caiman.death",
+    "sounds": [
+      "faunacriolla:entity/caiman/death1"
+    ]
+  },
+  "entity.manati.ambient": {
+    "subtitle": "subtitles.faunacriolla.manati.ambient",
+    "sounds": [
+      "faunacriolla:entity/manati/ambient1",
+      "faunacriolla:entity/manati/ambient2",
+      "faunacriolla:entity/manati/ambient3"
+    ]
+  },
+  "entity.manati.hurt": {
+    "subtitle": "subtitles.faunacriolla.manati.hurt",
+    "sounds": [
+      "faunacriolla:entity/manati/hurt1",
+      "faunacriolla:entity/manati/hurt2"
+    ]
+  },
+  "entity.manati.death": {
+    "subtitle": "subtitles.faunacriolla.manati.death",
+    "sounds": [
+      "faunacriolla:entity/manati/death1"
+    ]
+  }
+}
