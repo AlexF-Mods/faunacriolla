@@ -7,6 +7,11 @@
 	"authors": [
 		"AlexF6"
 	],
+	"contact": {
+		"homepage": "https://github.com/AlexF-Mods/faunacriolla",
+		"sources": "https://github.com/AlexF-Mods/faunacriolla",
+		"issues": "https://github.com/AlexF-Mods/faunacriolla/issues"
+	},
 	"license": "CC0-1.0",
 	"icon": "assets/faunacriolla/icon.png",
 	"environment": "*",
