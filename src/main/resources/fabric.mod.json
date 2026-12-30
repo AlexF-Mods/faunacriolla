@@ -1,0 +1,30 @@
+{
+	"schemaVersion": 1,
+	"id": "faunacriolla",
+	"version": "${version}",
+	"name": "Fauna Criolla",
+	"description": "Fauna nativa colombiana: chigüiro, oso de anteojos, cóndor de los Andes y rana dardo venenosa, con sus plumas, toxina y dardos.",
+	"authors": [
+		"AlexF6"
+	],
+	"license": "CC0-1.0",
+	"icon": "assets/faunacriolla/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"io.github.alexf6.faunacriolla.FaunaCriollaMod"
+		],
+		"client": [
+			"io.github.alexf6.faunacriolla.client.FaunaCriollaClient"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": ">=0.165.2+26.3"
+	},
+	"breaks": {
+		"mitosyfauna": "<2.0.0"
+	}
+}

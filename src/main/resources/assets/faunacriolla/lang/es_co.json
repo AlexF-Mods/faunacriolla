@@ -1,0 +1,17 @@
+{
+  "itemGroup.faunacriolla.faunacriolla": "Fauna Criolla",
+  "entity.faunacriolla.chiguiro": "Chigüiro",
+  "entity.faunacriolla.oso_anteojos": "Oso de anteojos",
+  "entity.faunacriolla.condor": "Cóndor de los Andes",
+  "entity.faunacriolla.rana_dardo": "Rana dardo venenosa",
+  "item.faunacriolla.condor_feather": "Pluma de cóndor",
+  "item.faunacriolla.condor_feather.desc": "Clic derecho para reparar élitros dañados o úsala para fabricar flechas.",
+  "item.faunacriolla.dart_toxin": "Toxina de rana dardo",
+  "item.faunacriolla.dart_toxin.desc": "Extraída con frasco; úsala para preparar dardos tóxicos.",
+  "item.faunacriolla.poison_dart": "Dardo tóxico",
+  "item.faunacriolla.poison_dart.desc": "Proyectil ligero que inflige Veneno II al impactar.",
+  "item.faunacriolla.chiguiro_spawn_egg": "Generar chigüiro",
+  "item.faunacriolla.oso_anteojos_spawn_egg": "Generar oso de anteojos",
+  "item.faunacriolla.condor_spawn_egg": "Generar cóndor",
+  "item.faunacriolla.rana_dardo_spawn_egg": "Generar rana dardo venenosa"
+}

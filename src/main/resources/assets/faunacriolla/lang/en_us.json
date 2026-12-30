@@ -1,0 +1,17 @@
+{
+  "itemGroup.faunacriolla.faunacriolla": "Fauna Criolla",
+  "entity.faunacriolla.chiguiro": "Capybara (Chigüiro)",
+  "entity.faunacriolla.oso_anteojos": "Spectacled Bear",
+  "entity.faunacriolla.condor": "Andean Condor",
+  "entity.faunacriolla.rana_dardo": "Poison Dart Frog",
+  "item.faunacriolla.condor_feather": "Condor Feather",
+  "item.faunacriolla.condor_feather.desc": "Right-click to repair damaged Elytra or use to craft arrows.",
+  "item.faunacriolla.dart_toxin": "Dart Frog Toxin",
+  "item.faunacriolla.dart_toxin.desc": "Bottled from dart frogs; used to craft toxic darts.",
+  "item.faunacriolla.poison_dart": "Toxic Dart",
+  "item.faunacriolla.poison_dart.desc": "Fast thrown dart that inflicts Poison II on hit.",
+  "item.faunacriolla.chiguiro_spawn_egg": "Chigüiro Spawn Egg",
+  "item.faunacriolla.oso_anteojos_spawn_egg": "Spectacled Bear Spawn Egg",
+  "item.faunacriolla.condor_spawn_egg": "Andean Condor Spawn Egg",
+  "item.faunacriolla.rana_dardo_spawn_egg": "Poison Dart Frog Spawn Egg"
+}
