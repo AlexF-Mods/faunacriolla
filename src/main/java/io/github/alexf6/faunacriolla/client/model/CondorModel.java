@@ -47,18 +47,18 @@ public class CondorModel extends EntityModel<FolkRenderState> {
                 PartPose.offset(0.0F, 14.0F, -6.5F));
 
         root.addOrReplaceChild("left_wing",
-                CubeListBuilder.create().texOffs(26, 20).addBox(0.0F, -0.5F, -4.0F, 13.0F, 1.0F, 8.0F),
+                CubeListBuilder.create().texOffs(0, 40).addBox(0.0F, -0.5F, -4.0F, 13.0F, 1.0F, 8.0F),
                 PartPose.offset(3.5F, 14.0F, -1.0F));
 
         root.addOrReplaceChild("right_wing",
-                CubeListBuilder.create().texOffs(26, 20).addBox(-13.0F, -0.5F, -4.0F, 13.0F, 1.0F, 8.0F),
+                CubeListBuilder.create().texOffs(0, 50).addBox(-13.0F, -0.5F, -4.0F, 13.0F, 1.0F, 8.0F),
                 PartPose.offset(-3.5F, 14.0F, -1.0F));
 
         CubeListBuilder leg = CubeListBuilder.create().texOffs(0, 26).addBox(-1.0F, 0.0F, -1.0F, 2.0F, 5.0F, 2.0F);
         root.addOrReplaceChild("left_leg", leg, PartPose.offset(2.0F, 19.0F, 0.5F));
         root.addOrReplaceChild("right_leg", leg, PartPose.offset(-2.0F, 19.0F, 0.5F));
 
-        return LayerDefinition.create(mesh, 64, 32);
+        return LayerDefinition.create(mesh, 64, 64);
     }
 
     @Override

@@ -54,13 +54,13 @@ public class OsoAnteojosModel extends EntityModel<FolkRenderState> {
                 CubeListBuilder.create().texOffs(48, 0).addBox(-5.5F, -6.0F, -3.0F, 2.5F, 2.5F, 2.0F),
                 PartPose.ZERO);
 
-        CubeListBuilder leg = CubeListBuilder.create().texOffs(48, 12).addBox(-2.0F, 0.0F, -2.0F, 4.0F, 8.0F, 4.0F);
+        CubeListBuilder leg = CubeListBuilder.create().texOffs(70, 0).addBox(-2.0F, 0.0F, -2.0F, 4.0F, 8.0F, 4.0F);
         root.addOrReplaceChild("front_right_leg", leg, PartPose.offset(-4.0F, 16.0F, -6.5F));
         root.addOrReplaceChild("front_left_leg", leg, PartPose.offset(4.0F, 16.0F, -6.5F));
         root.addOrReplaceChild("back_right_leg", leg, PartPose.offset(-4.0F, 16.0F, 6.5F));
         root.addOrReplaceChild("back_left_leg", leg, PartPose.offset(4.0F, 16.0F, 6.5F));
 
-        return LayerDefinition.create(mesh, 64, 64);
+        return LayerDefinition.create(mesh, 128, 64);
     }
 
     @Override

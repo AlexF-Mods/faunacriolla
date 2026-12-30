@@ -56,7 +56,7 @@ public class ChiguiroModel extends EntityModel<FolkRenderState> {
                 CubeListBuilder.create().texOffs(34, 0).addBox(-4.0F, -5.0F, -2.0F, 1.5F, 2.0F, 2.0F),
                 PartPose.ZERO);
 
-        CubeListBuilder leg = CubeListBuilder.create().texOffs(40, 20).addBox(-1.5F, 0.0F, -1.5F, 3.0F, 5.0F, 3.0F);
+        CubeListBuilder leg = CubeListBuilder.create().texOffs(34, 24).addBox(-1.5F, 0.0F, -1.5F, 3.0F, 5.0F, 3.0F);
         root.addOrReplaceChild("front_right_leg", leg, PartPose.offset(-3.0F, 19.0F, -4.5F));
         root.addOrReplaceChild("front_left_leg", leg, PartPose.offset(3.0F, 19.0F, -4.5F));
         root.addOrReplaceChild("back_right_leg", leg, PartPose.offset(-3.0F, 19.0F, 4.5F));
