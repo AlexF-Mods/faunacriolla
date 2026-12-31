@@ -16,6 +16,12 @@ public final class ModSounds {
     public static final Voice TUCAN = voice("tucan");
     public static final Voice CAIMAN = voice("caiman");
     public static final Voice MANATI = voice("manati");
+    public static final Voice MONO_CAPUCHINO = voice("mono_capuchino");
+    public static final Voice ANACONDA = voice("anaconda");
+    public static final Voice OSO_HORMIGUERO = voice("oso_hormiguero");
+    public static final Voice COLIBRI = voice("colibri");
+    public static final SoundEvent PIRANA_AMBIENT = register("entity.pirana.ambient");
+    public static final SoundEvent PIRANA_BITE = register("entity.pirana.bite");
 
     private ModSounds() {
     }

@@ -15,4 +15,10 @@ public class FolkRenderState extends LivingEntityRenderState {
     public boolean crouching = false;
     /** Giro sobre el eje del cuerpo, en radianes. */
     public float rollAngle = 0.0F;
+    /** Paso a la postura propia del animal, de 0 a 1: enroscada (anaconda) o en dos patas (oso hormiguero). */
+    public float pose = 0.0F;
+    /** Anaconda rodeando a su presa, de 0 a 1. */
+    public float ring = 0.0F;
+    /** Bebiendo de una flor. */
+    public boolean drinking = false;
 }

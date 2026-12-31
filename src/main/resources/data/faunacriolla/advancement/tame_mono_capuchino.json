@@ -1,0 +1,34 @@
+{
+  "parent": "faunacriolla:see_mono_capuchino",
+  "display": {
+    "icon": {
+      "id": "minecraft:wheat"
+    },
+    "title": {
+      "translate": "advancements.faunacriolla.tame_mono_capuchino.title"
+    },
+    "description": {
+      "translate": "advancements.faunacriolla.tame_mono_capuchino.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "tamed": {
+      "trigger": "minecraft:tame_animal",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "faunacriolla:mono_capuchino"
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "tamed"
+    ]
+  ]
+}

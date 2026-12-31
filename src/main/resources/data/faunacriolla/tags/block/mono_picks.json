@@ -1,0 +1,23 @@
+{
+  "values": [
+    "minecraft:sweet_berry_bush",
+    "minecraft:cave_vines",
+    "minecraft:cave_vines_plant",
+    {
+      "id": "gastronomia:mata_lulo",
+      "required": false
+    },
+    {
+      "id": "gastronomia:mata_maracuya",
+      "required": false
+    },
+    {
+      "id": "gastronomia:mata_platano",
+      "required": false
+    },
+    {
+      "id": "gastronomia:mango_leaves",
+      "required": false
+    }
+  ]
+}

@@ -76,6 +76,47 @@ public final class ModEntities {
                     .clientTrackingRange(8)
     );
 
+    public static final EntityType<MonoCapuchinoEntity> MONO_CAPUCHINO = register(
+            "mono_capuchino",
+            EntityType.Builder.of(MonoCapuchinoEntity::new, MobCategory.CREATURE)
+                    .sized(0.6F, 0.75F)
+                    .eyeHeight(0.6F)
+                    .clientTrackingRange(8)
+    );
+
+    public static final EntityType<PiranaEntity> PIRANA = register(
+            "pirana",
+            EntityType.Builder.of(PiranaEntity::new, MobCategory.WATER_AMBIENT)
+                    .sized(0.45F, 0.4F)
+                    .eyeHeight(0.25F)
+                    .clientTrackingRange(6)
+    );
+
+    public static final EntityType<AnacondaEntity> ANACONDA = register(
+            "anaconda",
+            EntityType.Builder.of(AnacondaEntity::new, MobCategory.CREATURE)
+                    .sized(1.6F, 0.65F)
+                    .eyeHeight(0.45F)
+                    .clientTrackingRange(8)
+    );
+
+    public static final EntityType<OsoHormigueroEntity> OSO_HORMIGUERO = register(
+            "oso_hormiguero",
+            EntityType.Builder.of(OsoHormigueroEntity::new, MobCategory.CREATURE)
+                    .sized(1.1F, 1.15F)
+                    .eyeHeight(0.9F)
+                    .passengerAttachments(1.0F)
+                    .clientTrackingRange(8)
+    );
+
+    public static final EntityType<ColibriEntity> COLIBRI = register(
+            "colibri",
+            EntityType.Builder.of(ColibriEntity::new, MobCategory.CREATURE)
+                    .sized(0.4F, 0.4F)
+                    .eyeHeight(0.25F)
+                    .clientTrackingRange(6)
+    );
+
     // Dardo tóxico lanzado
     public static final EntityType<PoisonDartEntity> POISON_DART = register(
             "poison_dart",
@@ -102,5 +143,10 @@ public final class ModEntities {
         FabricDefaultAttributeRegistry.register(TUCAN, TucanEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(CAIMAN, CaimanEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(MANATI, ManatiEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(MONO_CAPUCHINO, MonoCapuchinoEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(PIRANA, PiranaEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(ANACONDA, AnacondaEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(OSO_HORMIGUERO, OsoHormigueroEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(COLIBRI, ColibriEntity.createAttributes());
     }
 }

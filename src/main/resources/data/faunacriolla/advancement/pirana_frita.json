@@ -1,0 +1,30 @@
+{
+  "parent": "faunacriolla:see_pirana",
+  "display": {
+    "icon": {
+      "id": "faunacriolla:pirana_frita"
+    },
+    "title": {
+      "translate": "advancements.faunacriolla.pirana_frita.title"
+    },
+    "description": {
+      "translate": "advancements.faunacriolla.pirana_frita.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "eaten": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "faunacriolla:pirana_frita"
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "eaten"
+    ]
+  ]
+}

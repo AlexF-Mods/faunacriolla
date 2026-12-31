@@ -1,0 +1,32 @@
+{
+  "parent": "faunacriolla:see_anaconda",
+  "display": {
+    "icon": {
+      "id": "faunacriolla:anaconda_leggings"
+    },
+    "title": {
+      "translate": "advancements.faunacriolla.anaconda_leggings.title"
+    },
+    "description": {
+      "translate": "advancements.faunacriolla.anaconda_leggings.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "faunacriolla:anaconda_leggings"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_item"
+    ]
+  ]
+}

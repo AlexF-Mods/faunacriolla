@@ -32,7 +32,12 @@
                   "faunacriolla:jaguar",
                   "faunacriolla:tucan",
                   "faunacriolla:caiman",
-                  "faunacriolla:manati"
+                  "faunacriolla:manati",
+                  "faunacriolla:mono_capuchino",
+                  "faunacriolla:pirana",
+                  "faunacriolla:anaconda",
+                  "faunacriolla:oso_hormiguero",
+                  "faunacriolla:colibri"
                 ]
               }
             }

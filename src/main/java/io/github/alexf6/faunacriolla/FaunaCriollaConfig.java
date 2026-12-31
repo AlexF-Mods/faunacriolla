@@ -19,7 +19,9 @@ import net.fabricmc.loader.api.FabricLoader;
 public record FaunaCriollaConfig(
         double chiguiroAuraRadius,
         int jaguarSenseRadius,
-        boolean caimanAmbushesSwimmers
+        boolean caimanAmbushesSwimmers,
+        boolean piranasAttackWounded,
+        int monoHarvestRadius
 ) {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
     private static final String FILE_NAME = "faunacriolla.json";
@@ -28,10 +30,11 @@ public record FaunaCriollaConfig(
     public FaunaCriollaConfig {
         chiguiroAuraRadius = Double.isFinite(chiguiroAuraRadius) ? Math.clamp(chiguiroAuraRadius, 2.0, 24.0) : 6.0;
         jaguarSenseRadius = Math.clamp(jaguarSenseRadius, 4, 32);
+        monoHarvestRadius = Math.clamp(monoHarvestRadius, 0, 16);
     }
 
     public static FaunaCriollaConfig defaults() {
-        return new FaunaCriollaConfig(6.0, 16, true);
+        return new FaunaCriollaConfig(6.0, 16, true, true, 8);
     }
 
     public static FaunaCriollaConfig get() {
@@ -99,12 +102,16 @@ public record FaunaCriollaConfig(
         Double chiguiroAuraRadius;
         Integer jaguarSenseRadius;
         Boolean caimanAmbushesSwimmers;
+        Boolean piranasAttackWounded;
+        Integer monoHarvestRadius;
 
         FaunaCriollaConfig over(FaunaCriollaConfig base) {
             return new FaunaCriollaConfig(
                     chiguiroAuraRadius != null ? chiguiroAuraRadius : base.chiguiroAuraRadius,
                     jaguarSenseRadius != null ? jaguarSenseRadius : base.jaguarSenseRadius,
-                    caimanAmbushesSwimmers != null ? caimanAmbushesSwimmers : base.caimanAmbushesSwimmers);
+                    caimanAmbushesSwimmers != null ? caimanAmbushesSwimmers : base.caimanAmbushesSwimmers,
+                    piranasAttackWounded != null ? piranasAttackWounded : base.piranasAttackWounded,
+                    monoHarvestRadius != null ? monoHarvestRadius : base.monoHarvestRadius);
         }
     }
 }

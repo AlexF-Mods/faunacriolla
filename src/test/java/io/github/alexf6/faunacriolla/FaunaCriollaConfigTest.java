@@ -27,9 +27,9 @@ class FaunaCriollaConfigTest {
     @Test
     void takesTheValuesFromTheOldModOnlyUntilItHasItsOwn() throws IOException {
         Files.writeString(dir.resolve("mitosyfauna.json"), "{\"chiguiroAuraRadius\": 10.0}");
-        assertEquals(new FaunaCriollaConfig(10.0, 16, true), load());
+        assertEquals(new FaunaCriollaConfig(10.0, 16, true, true, 8), load());
         Files.writeString(dir.resolve("mitosyfauna.json"), "{}");
-        assertEquals(new FaunaCriollaConfig(10.0, 16, true), load());
+        assertEquals(new FaunaCriollaConfig(10.0, 16, true, true, 8), load());
     }
 
     @Test
@@ -43,18 +43,26 @@ class FaunaCriollaConfigTest {
 
     @Test
     void outOfRangeValuesAreClamped() {
-        assertEquals(24.0, new FaunaCriollaConfig(99.0, 16, true).chiguiroAuraRadius());
-        assertEquals(2.0, new FaunaCriollaConfig(-1.0, 16, true).chiguiroAuraRadius());
-        assertEquals(6.0, new FaunaCriollaConfig(Double.NaN, 16, true).chiguiroAuraRadius());
-        assertEquals(32, new FaunaCriollaConfig(6.0, Integer.MAX_VALUE, true).jaguarSenseRadius());
-        assertEquals(4, new FaunaCriollaConfig(6.0, -5, true).jaguarSenseRadius());
+        assertEquals(24.0, new FaunaCriollaConfig(99.0, 16, true, true, 8).chiguiroAuraRadius());
+        assertEquals(2.0, new FaunaCriollaConfig(-1.0, 16, true, true, 8).chiguiroAuraRadius());
+        assertEquals(6.0, new FaunaCriollaConfig(Double.NaN, 16, true, true, 8).chiguiroAuraRadius());
+        assertEquals(32, new FaunaCriollaConfig(6.0, Integer.MAX_VALUE, true, true, 8).jaguarSenseRadius());
+        assertEquals(4, new FaunaCriollaConfig(6.0, -5, true, true, 8).jaguarSenseRadius());
+        assertEquals(16, new FaunaCriollaConfig(6.0, 16, true, true, Integer.MAX_VALUE).monoHarvestRadius());
+        assertEquals(0, new FaunaCriollaConfig(6.0, 16, true, true, -1).monoHarvestRadius());
     }
 
     @Test
     void filesFromBeforeTheNewAnimalsKeepTheirValues() throws IOException {
         Files.writeString(dir.resolve("faunacriolla.json"), "{\"chiguiroAuraRadius\": 9.0}");
-        assertEquals(new FaunaCriollaConfig(9.0, 16, true), load());
+        assertEquals(new FaunaCriollaConfig(9.0, 16, true, true, 8), load());
         Files.writeString(dir.resolve("faunacriolla.json"), "{\"caimanAmbushesSwimmers\": false}");
-        assertEquals(new FaunaCriollaConfig(6.0, 16, false), load());
+        assertEquals(new FaunaCriollaConfig(6.0, 16, false, true, 8), load());
+    }
+
+    @Test
+    void theNewOptionsAreReadFromTheFile() throws IOException {
+        Files.writeString(dir.resolve("faunacriolla.json"), "{\"piranasAttackWounded\": false, \"monoHarvestRadius\": 0}");
+        assertEquals(new FaunaCriollaConfig(6.0, 16, true, false, 0), load());
     }
 }

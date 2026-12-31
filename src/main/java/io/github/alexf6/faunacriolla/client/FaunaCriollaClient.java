@@ -1,16 +1,23 @@
 package io.github.alexf6.faunacriolla.client;
 
 import io.github.alexf6.faunacriolla.FaunaCriollaMod;
+import io.github.alexf6.faunacriolla.client.model.AnacondaModel;
 import io.github.alexf6.faunacriolla.client.model.CaimanModel;
 import io.github.alexf6.faunacriolla.client.model.ChiguiroModel;
+import io.github.alexf6.faunacriolla.client.model.ColibriModel;
 import io.github.alexf6.faunacriolla.client.model.CondorModel;
 import io.github.alexf6.faunacriolla.client.model.JaguarModel;
 import io.github.alexf6.faunacriolla.client.model.ManatiModel;
+import io.github.alexf6.faunacriolla.client.model.MonoCapuchinoModel;
 import io.github.alexf6.faunacriolla.client.model.OsoAnteojosModel;
+import io.github.alexf6.faunacriolla.client.model.OsoHormigueroModel;
+import io.github.alexf6.faunacriolla.client.model.PiranaModel;
 import io.github.alexf6.faunacriolla.client.model.RanaDardoModel;
 import io.github.alexf6.faunacriolla.client.model.TucanModel;
+import io.github.alexf6.faunacriolla.client.renderer.AnacondaRenderer;
 import io.github.alexf6.faunacriolla.client.renderer.FolkMobRenderer;
 import io.github.alexf6.faunacriolla.client.renderer.PoisonDartRenderer;
+import io.github.alexf6.faunacriolla.entity.ColibriEntity;
 import io.github.alexf6.faunacriolla.entity.ModEntities;
 import io.github.alexf6.faunacriolla.entity.RanaDardoEntity;
 import net.fabricmc.api.ClientModInitializer;
@@ -35,6 +42,10 @@ public class FaunaCriollaClient implements ClientModInitializer {
     private static final Identifier TUCAN_TEX = FaunaCriollaMod.id("textures/entity/tucan.png");
     private static final Identifier CAIMAN_TEX = FaunaCriollaMod.id("textures/entity/caiman.png");
     private static final Identifier MANATI_TEX = FaunaCriollaMod.id("textures/entity/manati.png");
+    private static final Identifier MONO_CAPUCHINO_TEX = FaunaCriollaMod.id("textures/entity/mono_capuchino.png");
+    private static final Identifier PIRANA_TEX = FaunaCriollaMod.id("textures/entity/pirana.png");
+    private static final Identifier OSO_HORMIGUERO_TEX = FaunaCriollaMod.id("textures/entity/oso_hormiguero.png");
+    private static final Identifier COLIBRI_TEX = FaunaCriollaMod.id("textures/entity/colibri.png");
 
     @Override
     public void onInitializeClient() {
@@ -46,6 +57,11 @@ public class FaunaCriollaClient implements ClientModInitializer {
         ModelLayerRegistry.registerModelLayer(TucanModel.LAYER, TucanModel::createBodyLayer);
         ModelLayerRegistry.registerModelLayer(CaimanModel.LAYER, CaimanModel::createBodyLayer);
         ModelLayerRegistry.registerModelLayer(ManatiModel.LAYER, ManatiModel::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(MonoCapuchinoModel.LAYER, MonoCapuchinoModel::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(PiranaModel.LAYER, PiranaModel::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(AnacondaModel.LAYER, AnacondaModel::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(OsoHormigueroModel.LAYER, OsoHormigueroModel::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(ColibriModel.LAYER, ColibriModel::createBodyLayer);
         ModelLayerRegistry.registerModelLayer(PoisonDartRenderer.LAYER, PoisonDartRenderer::createLayer);
 
         EntityRendererRegistry.register(ModEntities.CHIGUIRO, ctx -> new FolkMobRenderer<>(
@@ -90,6 +106,29 @@ public class FaunaCriollaClient implements ClientModInitializer {
         EntityRendererRegistry.register(ModEntities.MANATI, ctx -> new FolkMobRenderer<>(
                 ctx, new ManatiModel(ctx.bakeLayer(ManatiModel.LAYER)), 0.8F, MANATI_TEX
         ));
+
+        EntityRendererRegistry.register(ModEntities.MONO_CAPUCHINO, ctx -> new FolkMobRenderer<>(
+                ctx, new MonoCapuchinoModel(ctx.bakeLayer(MonoCapuchinoModel.LAYER)), 0.35F,
+                state -> MONO_CAPUCHINO_TEX,
+                (entity, state) -> state.sitting = entity.isInSittingPose()
+        ));
+        EntityRendererRegistry.register(ModEntities.PIRANA, ctx -> new FolkMobRenderer<>(
+                ctx, new PiranaModel(ctx.bakeLayer(PiranaModel.LAYER)), 0.2F, PIRANA_TEX
+        ));
+        EntityRendererRegistry.register(ModEntities.ANACONDA, AnacondaRenderer::new);
+        EntityRendererRegistry.register(ModEntities.OSO_HORMIGUERO, ctx -> new FolkMobRenderer<>(
+                ctx, new OsoHormigueroModel(ctx.bakeLayer(OsoHormigueroModel.LAYER)), 0.7F,
+                state -> OSO_HORMIGUERO_TEX,
+                (entity, state) -> {
+                    state.sitting = entity.isInSittingPose();
+                    state.pose = entity.rearAmount(Mth.frac(state.ageInTicks));
+                }
+        ));
+        EntityRendererRegistry.register(ModEntities.COLIBRI, ctx -> new FolkMobRenderer<ColibriEntity, ColibriModel>(
+                ctx, new ColibriModel(ctx.bakeLayer(ColibriModel.LAYER)), 0.15F,
+                state -> COLIBRI_TEX,
+                (entity, state) -> state.drinking = entity.isDrinking()
+        ).scaledBy(0.5F));
 
         EntityRendererRegistry.register(ModEntities.POISON_DART, PoisonDartRenderer::new);
     }

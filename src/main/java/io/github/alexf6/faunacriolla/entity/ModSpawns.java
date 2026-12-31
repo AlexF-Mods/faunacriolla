@@ -14,6 +14,7 @@ import net.minecraft.world.entity.SpawnPlacementTypes;
 import net.minecraft.world.entity.SpawnPlacements;
 import net.minecraft.world.entity.animal.AgeableWaterCreature;
 import net.minecraft.world.entity.animal.Animal;
+import net.minecraft.world.entity.animal.fish.WaterAnimal;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.Blocks;
@@ -46,11 +47,21 @@ public final class ModSpawns {
         SpawnPlacements.register(ModEntities.JAGUAR, SpawnPlacementTypes.ON_GROUND,
                 Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Animal::checkAnimalSpawnRules);
         SpawnPlacements.register(ModEntities.TUCAN, SpawnPlacementTypes.ON_GROUND,
-                Heightmap.Types.MOTION_BLOCKING, ModSpawns::checkCanopyBirdSpawnRules);
+                Heightmap.Types.MOTION_BLOCKING, ModSpawns::checkCanopySpawnRules);
         SpawnPlacements.register(ModEntities.CAIMAN, SpawnPlacementTypes.ON_GROUND,
                 Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, ModSpawns::checkRiverFaunaSpawnRules);
         SpawnPlacements.register(ModEntities.MANATI, SpawnPlacementTypes.IN_WATER,
                 Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, AgeableWaterCreature::checkSurfaceAgeableWaterCreatureSpawnRules);
+        SpawnPlacements.register(ModEntities.MONO_CAPUCHINO, SpawnPlacementTypes.ON_GROUND,
+                Heightmap.Types.MOTION_BLOCKING, ModSpawns::checkCanopySpawnRules);
+        SpawnPlacements.register(ModEntities.PIRANA, SpawnPlacementTypes.IN_WATER,
+                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, WaterAnimal::checkSurfaceWaterAnimalSpawnRules);
+        SpawnPlacements.register(ModEntities.ANACONDA, SpawnPlacementTypes.ON_GROUND,
+                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, ModSpawns::checkRiverFaunaSpawnRules);
+        SpawnPlacements.register(ModEntities.OSO_HORMIGUERO, SpawnPlacementTypes.ON_GROUND,
+                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Animal::checkAnimalSpawnRules);
+        SpawnPlacements.register(ModEntities.COLIBRI, SpawnPlacementTypes.ON_GROUND,
+                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Animal::checkAnimalSpawnRules);
     }
 
     private static void registerBiomes() {
@@ -94,6 +105,31 @@ public final class ModSpawns {
                                 Biomes.MANGROVE_SWAMP, Biomes.WARM_OCEAN, Biomes.LUKEWARM_OCEAN)),
                 MobCategory.WATER_CREATURE, ModEntities.MANATI, 2, 1, 2
         );
+        BiomeModifications.addSpawn(
+                BiomeSelectors.tag(BiomeTags.IS_JUNGLE),
+                MobCategory.CREATURE, ModEntities.MONO_CAPUCHINO, 16, 2, 4
+        );
+        BiomeModifications.addSpawn(
+                BiomeSelectors.tag(BiomeTags.IS_RIVER)
+                        .or(BiomeSelectors.tag(BiomeTags.IS_JUNGLE))
+                        .or(BiomeSelectors.includeByKey(Biomes.MANGROVE_SWAMP)),
+                MobCategory.WATER_AMBIENT, ModEntities.PIRANA, 4, 4, 7
+        );
+        BiomeModifications.addSpawn(
+                BiomeSelectors.tag(BiomeTags.IS_JUNGLE)
+                        .or(BiomeSelectors.includeByKey(Biomes.SWAMP, Biomes.MANGROVE_SWAMP)),
+                MobCategory.CREATURE, ModEntities.ANACONDA, 5, 1, 1
+        );
+        BiomeModifications.addSpawn(
+                BiomeSelectors.tag(BiomeTags.IS_SAVANNA)
+                        .or(BiomeSelectors.includeByKey(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS)),
+                MobCategory.CREATURE, ModEntities.OSO_HORMIGUERO, 5, 1, 2
+        );
+        BiomeModifications.addSpawn(
+                BiomeSelectors.tag(BiomeTags.IS_JUNGLE)
+                        .or(BiomeSelectors.includeByKey(Biomes.FLOWER_FOREST, Biomes.MEADOW, Biomes.CHERRY_GROVE)),
+                MobCategory.CREATURE, ModEntities.COLIBRI, 8, 1, 3
+        );
     }
 
     private static boolean checkRiverFaunaSpawnRules(
@@ -110,7 +146,7 @@ public final class ModSpawns {
     }
 
     /** Como los loros: también sobre hojas y troncos. */
-    private static boolean checkCanopyBirdSpawnRules(
+    private static boolean checkCanopySpawnRules(
             EntityType<? extends Mob> type,
             ServerLevelAccessor level,
             EntitySpawnReason reason,

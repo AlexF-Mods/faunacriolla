@@ -140,6 +140,86 @@
           }
         }
       }
+    },
+    "mono_capuchino": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:type_specific/player": {
+              "looking_at": {
+                "minecraft:entity_type": "faunacriolla:mono_capuchino"
+              }
+            }
+          }
+        }
+      }
+    },
+    "pirana": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:type_specific/player": {
+              "looking_at": {
+                "minecraft:entity_type": "faunacriolla:pirana"
+              }
+            }
+          }
+        }
+      }
+    },
+    "anaconda": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:type_specific/player": {
+              "looking_at": {
+                "minecraft:entity_type": "faunacriolla:anaconda"
+              }
+            }
+          }
+        }
+      }
+    },
+    "oso_hormiguero": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:type_specific/player": {
+              "looking_at": {
+                "minecraft:entity_type": "faunacriolla:oso_hormiguero"
+              }
+            }
+          }
+        }
+      }
+    },
+    "colibri": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:type_specific/player": {
+              "looking_at": {
+                "minecraft:entity_type": "faunacriolla:colibri"
+              }
+            }
+          }
+        }
+      }
     }
   },
   "requirements": [
@@ -166,6 +246,21 @@
     ],
     [
       "manati"
+    ],
+    [
+      "mono_capuchino"
+    ],
+    [
+      "pirana"
+    ],
+    [
+      "anaconda"
+    ],
+    [
+      "oso_hormiguero"
+    ],
+    [
+      "colibri"
     ]
   ],
   "rewards": {

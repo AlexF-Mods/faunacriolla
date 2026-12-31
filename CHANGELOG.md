@@ -3,6 +3,9 @@
 ## [1.0.0] - Sin publicar
 
 ### Añadido
+- Mono capuchino, piraña, anaconda, oso hormiguero y colibrí, cada uno con su utilidad y sonidos propios.
+- Piel y pantalón de anaconda, piraña cruda, frita y en balde, y 10 logros.
+- Opciones `piranasAttackWounded` y `monoHarvestRadius`.
 - Jaguar, tucán, caimán y manatí, cada uno con su utilidad y sonidos propios.
 - Escama y botas de caimán.
 - 14 logros: observar cada animal, verlos todos, domesticar, alimentar al manatí y fabricar las botas.
@@ -11,7 +14,9 @@
 - Alias de los ids antiguos y copia de la configuración antigua: los mundos existentes no pierden nada.
 
 ### Cambiado
+- El logro de observar todos los animales pide ahora los trece. A quien ya lo tenía le faltarán los cinco nuevos.
 - Texturas nuevas del chigüiro, el oso de anteojos, el cóndor y las tres ranas, y un huevo distinto para cada uno.
 
 ### Corregido
+- Las crías de todos los animales se veían del tamaño de un adulto.
 - Las patas del chigüiro, del oso y del cóndor compartían píxeles con otras partes del cuerpo, y al cóndor le faltaban las puntas.
