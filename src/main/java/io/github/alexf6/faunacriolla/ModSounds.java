@@ -12,6 +12,10 @@ public final class ModSounds {
     public record Voice(SoundEvent ambient, SoundEvent hurt, SoundEvent death) {
     }
 
+    public static final Voice CHIGUIRO = voice("chiguiro");
+    public static final Voice OSO_ANTEOJOS = voice("oso_anteojos");
+    public static final Voice CONDOR = voice("condor");
+    public static final Voice RANA_DARDO = voice("rana_dardo");
     public static final Voice JAGUAR = voice("jaguar");
     public static final Voice TUCAN = voice("tucan");
     public static final Voice CAIMAN = voice("caiman");

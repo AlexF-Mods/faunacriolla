@@ -116,5 +116,19 @@
   "advancements.faunacriolla.feed_colibri.title": "Flower by Flower",
   "advancements.faunacriolla.feed_colibri.description": "Give sugar to a hummingbird near a flower to grow another one",
   "advancements.faunacriolla.pirana_frita.title": "The Biter Bitten",
-  "advancements.faunacriolla.pirana_frita.description": "Eat a fried piranha"
+  "advancements.faunacriolla.pirana_frita.description": "Eat a fried piranha",
+  "subtitles.faunacriolla.chiguiro.ambient": "Capybara purrs",
+  "subtitles.faunacriolla.chiguiro.hurt": "Capybara hurts",
+  "subtitles.faunacriolla.chiguiro.death": "Capybara dies",
+  "subtitles.faunacriolla.oso_anteojos.ambient": "Spectacled bear huffs",
+  "subtitles.faunacriolla.oso_anteojos.hurt": "Spectacled bear hurts",
+  "subtitles.faunacriolla.oso_anteojos.death": "Spectacled bear dies",
+  "subtitles.faunacriolla.condor.ambient": "Condor hisses",
+  "subtitles.faunacriolla.condor.hurt": "Condor hurts",
+  "subtitles.faunacriolla.condor.death": "Condor dies",
+  "subtitles.faunacriolla.rana_dardo.ambient": "Dart frog trills",
+  "subtitles.faunacriolla.rana_dardo.hurt": "Dart frog hurts",
+  "subtitles.faunacriolla.rana_dardo.death": "Dart frog dies",
+  "advancements.faunacriolla.feed_oso_anteojos.title": "Shake It Down",
+  "advancements.faunacriolla.feed_oso_anteojos.description": "Feed a spectacled bear next to a tree so it shakes it for you"
 }

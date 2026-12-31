@@ -182,5 +182,89 @@
     "sounds": [
       "faunacriolla:entity/colibri/death1"
     ]
+  },
+  "entity.chiguiro.ambient": {
+    "subtitle": "subtitles.faunacriolla.chiguiro.ambient",
+    "sounds": [
+      "faunacriolla:entity/chiguiro/ambient1",
+      "faunacriolla:entity/chiguiro/ambient2",
+      "faunacriolla:entity/chiguiro/ambient3"
+    ]
+  },
+  "entity.chiguiro.hurt": {
+    "subtitle": "subtitles.faunacriolla.chiguiro.hurt",
+    "sounds": [
+      "faunacriolla:entity/chiguiro/hurt1",
+      "faunacriolla:entity/chiguiro/hurt2"
+    ]
+  },
+  "entity.chiguiro.death": {
+    "subtitle": "subtitles.faunacriolla.chiguiro.death",
+    "sounds": [
+      "faunacriolla:entity/chiguiro/death1"
+    ]
+  },
+  "entity.oso_anteojos.ambient": {
+    "subtitle": "subtitles.faunacriolla.oso_anteojos.ambient",
+    "sounds": [
+      "faunacriolla:entity/oso_anteojos/ambient1",
+      "faunacriolla:entity/oso_anteojos/ambient2",
+      "faunacriolla:entity/oso_anteojos/ambient3"
+    ]
+  },
+  "entity.oso_anteojos.hurt": {
+    "subtitle": "subtitles.faunacriolla.oso_anteojos.hurt",
+    "sounds": [
+      "faunacriolla:entity/oso_anteojos/hurt1",
+      "faunacriolla:entity/oso_anteojos/hurt2"
+    ]
+  },
+  "entity.oso_anteojos.death": {
+    "subtitle": "subtitles.faunacriolla.oso_anteojos.death",
+    "sounds": [
+      "faunacriolla:entity/oso_anteojos/death1"
+    ]
+  },
+  "entity.condor.ambient": {
+    "subtitle": "subtitles.faunacriolla.condor.ambient",
+    "sounds": [
+      "faunacriolla:entity/condor/ambient1",
+      "faunacriolla:entity/condor/ambient2",
+      "faunacriolla:entity/condor/ambient3"
+    ]
+  },
+  "entity.condor.hurt": {
+    "subtitle": "subtitles.faunacriolla.condor.hurt",
+    "sounds": [
+      "faunacriolla:entity/condor/hurt1",
+      "faunacriolla:entity/condor/hurt2"
+    ]
+  },
+  "entity.condor.death": {
+    "subtitle": "subtitles.faunacriolla.condor.death",
+    "sounds": [
+      "faunacriolla:entity/condor/death1"
+    ]
+  },
+  "entity.rana_dardo.ambient": {
+    "subtitle": "subtitles.faunacriolla.rana_dardo.ambient",
+    "sounds": [
+      "faunacriolla:entity/rana_dardo/ambient1",
+      "faunacriolla:entity/rana_dardo/ambient2",
+      "faunacriolla:entity/rana_dardo/ambient3"
+    ]
+  },
+  "entity.rana_dardo.hurt": {
+    "subtitle": "subtitles.faunacriolla.rana_dardo.hurt",
+    "sounds": [
+      "faunacriolla:entity/rana_dardo/hurt1",
+      "faunacriolla:entity/rana_dardo/hurt2"
+    ]
+  },
+  "entity.rana_dardo.death": {
+    "subtitle": "subtitles.faunacriolla.rana_dardo.death",
+    "sounds": [
+      "faunacriolla:entity/rana_dardo/death1"
+    ]
   }
 }

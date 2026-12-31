@@ -1,10 +1,10 @@
 package io.github.alexf6.faunacriolla.entity;
 
+import io.github.alexf6.faunacriolla.ModSounds;
 import io.github.alexf6.faunacriolla.FaunaCriollaConfig;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -24,8 +24,6 @@ import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
 import net.minecraft.world.entity.ai.goal.SitWhenOrderedToGoal;
 import net.minecraft.world.entity.ai.goal.TemptGoal;
 import net.minecraft.world.entity.animal.Animal;
-import net.minecraft.world.entity.animal.pig.PigSoundVariant;
-import net.minecraft.world.entity.animal.pig.PigSoundVariants;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -99,22 +97,23 @@ public class ChiguiroEntity extends CompanionAnimal {
         return createTamedBaby(ModEntities.CHIGUIRO, level);
     }
 
-    private static PigSoundVariant.PigSoundSet pigSounds() {
-        return SoundEvents.PIG_SOUNDS.get(PigSoundVariants.SoundSet.CLASSIC).adultSounds();
+    @Override
+    public int getAmbientSoundInterval() {
+        return 200;
     }
 
     @Override
     protected SoundEvent getAmbientSound() {
-        return pigSounds().ambientSound().value();
+        return ModSounds.CHIGUIRO.ambient();
     }
 
     @Override
     protected SoundEvent getHurtSound(DamageSource source) {
-        return pigSounds().hurtSound().value();
+        return ModSounds.CHIGUIRO.hurt();
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return pigSounds().deathSound().value();
+        return ModSounds.CHIGUIRO.death();
     }
 }

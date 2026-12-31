@@ -1,5 +1,6 @@
 package io.github.alexf6.faunacriolla.entity;
 
+import io.github.alexf6.faunacriolla.ModSounds;
 import io.github.alexf6.faunacriolla.item.ModItems;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -173,17 +174,22 @@ public class RanaDardoEntity extends Animal {
     }
 
     @Override
+    public int getAmbientSoundInterval() {
+        return 160;
+    }
+
+    @Override
     protected SoundEvent getAmbientSound() {
-        return SoundEvents.FROG_AMBIENT;
+        return ModSounds.RANA_DARDO.ambient();
     }
 
     @Override
     protected SoundEvent getHurtSound(DamageSource source) {
-        return SoundEvents.FROG_HURT;
+        return ModSounds.RANA_DARDO.hurt();
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return SoundEvents.FROG_DEATH;
+        return ModSounds.RANA_DARDO.death();
     }
 }

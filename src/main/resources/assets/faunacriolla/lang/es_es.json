@@ -116,5 +116,19 @@
   "advancements.faunacriolla.feed_colibri.title": "Flor por flor",
   "advancements.faunacriolla.feed_colibri.description": "Dale azúcar a un colibrí cerca de una flor para que nazca otra igual",
   "advancements.faunacriolla.pirana_frita.title": "Cazador cazado",
-  "advancements.faunacriolla.pirana_frita.description": "Cómete una piraña frita"
+  "advancements.faunacriolla.pirana_frita.description": "Cómete una piraña frita",
+  "subtitles.faunacriolla.chiguiro.ambient": "Chigüiro ronronea",
+  "subtitles.faunacriolla.chiguiro.hurt": "Chigüiro herido",
+  "subtitles.faunacriolla.chiguiro.death": "Chigüiro muere",
+  "subtitles.faunacriolla.oso_anteojos.ambient": "Oso de anteojos resopla",
+  "subtitles.faunacriolla.oso_anteojos.hurt": "Oso de anteojos herido",
+  "subtitles.faunacriolla.oso_anteojos.death": "Oso de anteojos muere",
+  "subtitles.faunacriolla.condor.ambient": "Cóndor bufa",
+  "subtitles.faunacriolla.condor.hurt": "Cóndor herido",
+  "subtitles.faunacriolla.condor.death": "Cóndor muere",
+  "subtitles.faunacriolla.rana_dardo.ambient": "Rana dardo trina",
+  "subtitles.faunacriolla.rana_dardo.hurt": "Rana dardo herida",
+  "subtitles.faunacriolla.rana_dardo.death": "Rana dardo muere",
+  "advancements.faunacriolla.feed_oso_anteojos.title": "Sacúdelo, oso",
+  "advancements.faunacriolla.feed_oso_anteojos.description": "Dale comida a un oso de anteojos junto a un árbol para que lo sacuda"
 }

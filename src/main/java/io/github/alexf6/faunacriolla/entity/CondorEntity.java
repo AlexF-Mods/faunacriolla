@@ -1,5 +1,6 @@
 package io.github.alexf6.faunacriolla.entity;
 
+import io.github.alexf6.faunacriolla.ModSounds;
 import io.github.alexf6.faunacriolla.item.ModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -114,18 +115,23 @@ public class CondorEntity extends Animal {
     }
 
     @Override
+    public int getAmbientSoundInterval() {
+        return 240;
+    }
+
+    @Override
     protected SoundEvent getAmbientSound() {
-        return SoundEvents.PARROT_AMBIENT;
+        return ModSounds.CONDOR.ambient();
     }
 
     @Override
     protected SoundEvent getHurtSound(DamageSource source) {
-        return SoundEvents.PARROT_HURT;
+        return ModSounds.CONDOR.hurt();
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return SoundEvents.PARROT_DEATH;
+        return ModSounds.CONDOR.death();
     }
 
     /**
