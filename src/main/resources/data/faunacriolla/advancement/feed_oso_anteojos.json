@@ -1,0 +1,37 @@
+{
+  "parent": "faunacriolla:see_oso_anteojos",
+  "display": {
+    "icon": {
+      "id": "minecraft:oak_sapling"
+    },
+    "title": {
+      "translate": "advancements.faunacriolla.feed_oso_anteojos.title"
+    },
+    "description": {
+      "translate": "advancements.faunacriolla.feed_oso_anteojos.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "fed": {
+      "trigger": "minecraft:player_interacted_with_entity",
+      "conditions": {
+        "item": {
+          "items": "#faunacriolla:oso_anteojos_food"
+        },
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "faunacriolla:oso_anteojos"
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "fed"
+    ]
+  ]
+}

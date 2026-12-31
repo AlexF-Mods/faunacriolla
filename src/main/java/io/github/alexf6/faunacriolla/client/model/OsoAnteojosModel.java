@@ -19,6 +19,13 @@ public class OsoAnteojosModel extends EntityModel<FolkRenderState> {
 
     public static final ModelLayerLocation LAYER = new ModelLayerLocation(FaunaCriollaMod.id("oso_anteojos"), "main");
 
+    /** Cadera: punto sobre el que gira el cuerpo al pararse, en píxeles. */
+    private static final float HIP_Y = 15.0F;
+    private static final float HIP_Z = 7.0F;
+    private static final float REAR_ANGLE = 1.15F;
+    private static final float REAR_FORWARD = 3.0F;
+
+    private final ModelPart body;
     private final ModelPart head;
     private final ModelPart frontRightLeg;
     private final ModelPart frontLeftLeg;
@@ -27,6 +34,7 @@ public class OsoAnteojosModel extends EntityModel<FolkRenderState> {
 
     public OsoAnteojosModel(ModelPart root) {
         super(root);
+        this.body = root.getChild("body");
         this.head = root.getChild("head");
         this.frontRightLeg = root.getChild("front_right_leg");
         this.frontLeftLeg = root.getChild("front_left_leg");
@@ -74,5 +82,36 @@ public class OsoAnteojosModel extends EntityModel<FolkRenderState> {
         this.backLeftLeg.xRot = swing;
         this.frontLeftLeg.xRot = -swing;
         this.backRightLeg.xRot = -swing;
+        if (state.pose > 0.0F) {
+            rearUp(state);
+        }
+    }
+
+    /** Se para sobre las patas traseras y empuja el tronco con las delanteras, una y otra vez. */
+    private void rearUp(FolkRenderState state) {
+        float angle = state.pose * REAR_ANGLE;
+        for (ModelPart part : new ModelPart[] {body, head, frontRightLeg, frontLeftLeg}) {
+            turnAroundHip(part, angle);
+        }
+        this.backRightLeg.z -= state.pose * REAR_FORWARD;
+        this.backLeftLeg.z -= state.pose * REAR_FORWARD;
+
+        float push = Mth.sin(state.ageInTicks * 0.8F) * state.pose;
+        this.body.xRot += push * 0.04F;
+        this.head.xRot += angle * 0.75F + push * 0.06F;
+        this.frontRightLeg.xRot -= state.pose * 0.65F - push * 0.18F;
+        this.frontLeftLeg.xRot -= state.pose * 0.65F - push * 0.18F;
+        this.frontRightLeg.yRot -= state.pose * 0.15F;
+        this.frontLeftLeg.yRot += state.pose * 0.15F;
+    }
+
+    private void turnAroundHip(ModelPart part, float angle) {
+        float y = part.y - HIP_Y;
+        float z = part.z - HIP_Z;
+        float cos = Mth.cos(angle);
+        float sin = Mth.sin(angle);
+        part.y = HIP_Y + y * cos + z * sin;
+        part.z = HIP_Z - y * sin + z * cos - angle / REAR_ANGLE * REAR_FORWARD;
+        part.xRot -= angle;
     }
 }

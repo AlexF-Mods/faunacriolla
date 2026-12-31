@@ -3,7 +3,7 @@
 Fabric, Minecraft 26.3, Java 25. Fauna nativa colombiana. Hay que tenerlo en cliente y servidor.
 
 - **Chigüiro (`chiguiro`)**: pacífico, en ríos, playas y manglares. Se domestica con caña de azúcar, sandía o manzana, se sienta o sigue a su dueño e irradia Regeneración leve.
-- **Oso de anteojos (`oso_anteojos`)**: neutral, en montañas y laderas. Come bayas dulces, panales y bambú, y defiende a sus crías.
+- **Oso de anteojos (`oso_anteojos`)**: neutral, en montañas y laderas. Come bayas dulces, panales y bambú, y defiende a sus crías. Si lo alimentas a menos de 12 bloques de un árbol, **se para en dos patas y lo sacude**: hasta 64 hojas sueltan lo que darían al romperlas (brotes, palos, manzanas o lo que agregue otro mod), sin dañar el árbol, y un nido de abejas lleno suelta 3 panales sin enojarlas. Descansa un minuto entre sacudidas; en ese tiempo la comida sirve para criarlo. Los árboles de hojas puestas a mano no cuentan.
 - **Cóndor de los Andes (`condor`)**: planea en círculos sobre las cumbres y muda **plumas de cóndor**, que reparan élitros con clic derecho y sirven para fabricar flechas.
 - **Rana dardo venenosa (`rana_dardo`)**: selvas, tres colores. Envenena al contacto sin sigilo. Con un frasco se le extrae **toxina** y con una flecha se impregna un **dardo tóxico**.
 - **Jaguar (`jaguar`)**: solitario, en selvas. Acecha agazapado y salta sobre gallinas, conejos, cerdos y chigüiros. Se domestica con carne o pescado; domesticado sigue y defiende a su dueño y **hace brillar a los monstruos cercanos**.
@@ -16,7 +16,7 @@ Fabric, Minecraft 26.3, Java 25. Fauna nativa colombiana. Hay que tenerlo en cli
 - **Oso hormiguero (`oso_hormiguero`)**: sabanas y llanuras. Se domestica con ojos de araña o panal. **Caza arañas, lepismas y endermitas**, ignora el veneno y las telarañas, y se para en dos patas para amenazar. La cría viaja en su lomo.
 - **Colibrí (`colibri`)**: selvas, bosques de flores, praderas y cerezos. Con azúcar **poliniza la flor más cercana y nace otra igual**, cada 30 segundos. No multiplica la rosa del Wither, la antorchiflor ni el diente de león dorado.
 
-Hay un logro por observar cada animal, uno por verlos todos y otros por domesticar, alimentar al manatí y al colibrí, comer piraña frita y fabricar las botas y el pantalón.
+Hay un logro por observar cada animal, uno por verlos todos y otros por domesticar, alimentar al manatí, al colibrí y al oso de anteojos, comer piraña frita y fabricar las botas y el pantalón.
 
 ## Recetas
 
@@ -45,7 +45,7 @@ El mono tampoco cosecha si la regla de juego `mob_griefing` está desactivada.
 
 Lo que come, caza o recoge cada animal se cambia con un datapack, con estas etiquetas de `faunacriolla`:
 
-- **Ítem:** `jaguar_food`, `tucan_food`, `caiman_food`, `manati_food`, `mono_food`, `anaconda_food`, `oso_hormiguero_food`, `colibri_food` y `pirana_bait`.
+- **Ítem:** `jaguar_food`, `tucan_food`, `caiman_food`, `manati_food`, `oso_anteojos_food`, `mono_food`, `anaconda_food`, `oso_hormiguero_food`, `colibri_food` y `pirana_bait`.
 - **Entidad:** `jaguar_prey`, `caiman_prey`, `anaconda_prey` y `oso_hormiguero_prey`.
 - **Bloque:** `mono_picks` (plantas que el mono recoge sin romper) y `colibri_flowers`.
 
@@ -63,4 +63,4 @@ Este contenido estaba en `mitosyfauna` 1.x. Los mundos guardados con los ids vie
 
 CC0-1.0.
 
-Los sonidos propios de los animales se generaron con IA (Stable Audio 3 Small SFX, mediante SFX Forge); no son grabaciones.
+Los sonidos de los animales se generaron con IA (Stable Audio 3 Small SFX, mediante SFX Forge); no son grabaciones.

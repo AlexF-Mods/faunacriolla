@@ -18,6 +18,7 @@ public final class ModTags {
     public static final TagKey<Item> ANACONDA_FOOD = item("anaconda_food");
     public static final TagKey<Item> OSO_HORMIGUERO_FOOD = item("oso_hormiguero_food");
     public static final TagKey<Item> COLIBRI_FOOD = item("colibri_food");
+    public static final TagKey<Item> OSO_ANTEOJOS_FOOD = item("oso_anteojos_food");
     public static final TagKey<Item> REPAIRS_CAIMAN_ARMOR = item("repairs_caiman_armor");
     public static final TagKey<Item> REPAIRS_ANACONDA_ARMOR = item("repairs_anaconda_armor");
 

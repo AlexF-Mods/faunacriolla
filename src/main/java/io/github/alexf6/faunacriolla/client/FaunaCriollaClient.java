@@ -70,7 +70,9 @@ public class FaunaCriollaClient implements ClientModInitializer {
                 (entity, state) -> state.sitting = entity.isInSittingPose()
         ));
         EntityRendererRegistry.register(ModEntities.OSO_ANTEOJOS, ctx -> new FolkMobRenderer<>(
-                ctx, new OsoAnteojosModel(ctx.bakeLayer(OsoAnteojosModel.LAYER)), 0.8F, OSO_TEX
+                ctx, new OsoAnteojosModel(ctx.bakeLayer(OsoAnteojosModel.LAYER)), 0.8F,
+                state -> OSO_TEX,
+                (entity, state) -> state.pose = entity.rearAmount(Mth.frac(state.ageInTicks))
         ));
         EntityRendererRegistry.register(ModEntities.CONDOR, ctx -> new FolkMobRenderer<>(
                 ctx, new CondorModel(ctx.bakeLayer(CondorModel.LAYER)), 0.55F, CONDOR_TEX

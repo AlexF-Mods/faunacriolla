@@ -3,6 +3,8 @@
 ## [1.0.0] - Sin publicar
 
 ### Añadido
+- El oso de anteojos, bien alimentado, sacude el árbol más cercano y tira brotes, palos, fruta y panales. Tiene un logro nuevo.
+- Sonidos propios para el chigüiro, el oso de anteojos, el cóndor y la rana dardo, que usaban los de otros animales del juego.
 - Mono capuchino, piraña, anaconda, oso hormiguero y colibrí, cada uno con su utilidad y sonidos propios.
 - Piel y pantalón de anaconda, piraña cruda, frita y en balde, y 10 logros.
 - Opciones `piranasAttackWounded` y `monoHarvestRadius`.
