@@ -6,6 +6,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.EntitySpawnReason;
@@ -39,7 +40,13 @@ import java.util.EnumSet;
  */
 public class CondorEntity extends Animal {
 
+    /** Parte del camino entre alas plegadas y abiertas que recorre en un tick. */
+    private static final float SPREAD_STEP = 0.125F;
+
     private int featherShedTimer = 4800;
+    /** Alas de 0, plegadas, a 1, abiertas. Solo se usa para dibujarlo. */
+    private float wingSpread;
+    private float previousWingSpread;
 
     public CondorEntity(EntityType<? extends Animal> entityType, Level level) {
         super(entityType, level);
@@ -77,6 +84,8 @@ public class CondorEntity extends Animal {
     @Override
     public void aiStep() {
         super.aiStep();
+        previousWingSpread = wingSpread;
+        wingSpread = Mth.approach(wingSpread, this.onGround() ? 0.0F : 1.0F, SPREAD_STEP);
         // Simula planeo sustentado reduciendo la tasa de caída cuando vuela sobre cumbres
         if (!this.onGround()) {
             Vec3 vel = this.getDeltaMovement();
@@ -84,6 +93,11 @@ public class CondorEntity extends Animal {
                 this.setDeltaMovement(vel.x, vel.y * 0.62, vel.z);
             }
         }
+    }
+
+    /** Apertura de las alas, de 0 a 1, en el instante que se dibuja. */
+    public float wingSpread(float partialTick) {
+        return Mth.lerp(partialTick, previousWingSpread, wingSpread);
     }
 
     @Override

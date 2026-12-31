@@ -1,5 +1,6 @@
 package io.github.alexf6.faunacriolla.client.model;
 
+import io.github.alexf6.faunacriolla.logic.IdleMotion;
 import io.github.alexf6.faunacriolla.FaunaCriollaMod;
 import io.github.alexf6.faunacriolla.client.renderer.FolkRenderState;
 import net.minecraft.client.model.EntityModel;
@@ -27,6 +28,8 @@ public class OsoAnteojosModel extends EntityModel<FolkRenderState> {
 
     private final ModelPart body;
     private final ModelPart head;
+    private final ModelPart rightEar;
+    private final ModelPart leftEar;
     private final ModelPart frontRightLeg;
     private final ModelPart frontLeftLeg;
     private final ModelPart backRightLeg;
@@ -36,6 +39,8 @@ public class OsoAnteojosModel extends EntityModel<FolkRenderState> {
         super(root);
         this.body = root.getChild("body");
         this.head = root.getChild("head");
+        this.rightEar = head.getChild("right_ear");
+        this.leftEar = head.getChild("left_ear");
         this.frontRightLeg = root.getChild("front_right_leg");
         this.frontLeftLeg = root.getChild("front_left_leg");
         this.backRightLeg = root.getChild("back_right_leg");
@@ -56,11 +61,11 @@ public class OsoAnteojosModel extends EntityModel<FolkRenderState> {
                         .texOffs(34, 32).addBox(-2.5F, 0.0F, -10.0F, 5.0F, 3.5F, 3.0F),
                 PartPose.offset(0.0F, 10.0F, -10.0F));
         head.addOrReplaceChild("left_ear",
-                CubeListBuilder.create().texOffs(48, 0).addBox(3.0F, -6.0F, -3.0F, 2.5F, 2.5F, 2.0F),
-                PartPose.ZERO);
+                CubeListBuilder.create().texOffs(48, 0).addBox(-1.25F, -2.0F, -1.0F, 2.5F, 2.5F, 2.0F),
+                PartPose.offset(4.25F, -4.0F, -2.0F));
         head.addOrReplaceChild("right_ear",
-                CubeListBuilder.create().texOffs(48, 0).addBox(-5.5F, -6.0F, -3.0F, 2.5F, 2.5F, 2.0F),
-                PartPose.ZERO);
+                CubeListBuilder.create().texOffs(48, 0).addBox(-1.25F, -2.0F, -1.0F, 2.5F, 2.5F, 2.0F),
+                PartPose.offset(-4.25F, -4.0F, -2.0F));
 
         CubeListBuilder leg = CubeListBuilder.create().texOffs(70, 0).addBox(-2.0F, 0.0F, -2.0F, 4.0F, 8.0F, 4.0F);
         root.addOrReplaceChild("front_right_leg", leg, PartPose.offset(-4.0F, 16.0F, -6.5F));
@@ -74,17 +79,36 @@ public class OsoAnteojosModel extends EntityModel<FolkRenderState> {
     @Override
     public void setupAnim(FolkRenderState state) {
         super.setupAnim(state);
-        this.head.xRot = state.xRot * Mth.DEG_TO_RAD;
-        this.head.yRot = state.yRot * Mth.DEG_TO_RAD;
+        this.head.xRot += state.xRot * Mth.DEG_TO_RAD;
+        this.head.yRot += state.yRot * Mth.DEG_TO_RAD;
 
         float swing = Mth.cos(state.walkAnimationPos * 0.6662F) * 1.1F * state.walkAnimationSpeed;
-        this.frontRightLeg.xRot = swing;
-        this.backLeftLeg.xRot = swing;
-        this.frontLeftLeg.xRot = -swing;
-        this.backRightLeg.xRot = -swing;
+        this.frontRightLeg.xRot += swing;
+        this.backLeftLeg.xRot += swing;
+        this.frontLeftLeg.xRot -= swing;
+        this.backRightLeg.xRot -= swing;
+        // Camina pesado: el lomo rueda de un lado a otro y la cabeza va al compás
+        this.body.zRot += swing * 0.07F;
+        this.head.zRot -= swing * 0.05F;
+        this.head.y += Mth.cos(state.walkAnimationPos * 1.3324F) * 0.7F * Math.min(1.0F, state.walkAnimationSpeed);
+        rest(state);
         if (state.pose > 0.0F) {
             rearUp(state);
         }
+    }
+
+    /** Respira hondo, sacude las orejas y olfatea el suelo cuando no anda. */
+    private void rest(FolkRenderState state) {
+        float breath = Mth.sin(state.idleTicks * 0.06F);
+        this.body.xScale += breath * 0.015F;
+        this.body.yScale += breath * 0.02F;
+        this.rightEar.zRot -= IdleMotion.window(state.idleTicks, 110.0F, 9.0F, 4.5F) * 0.5F;
+        this.leftEar.zRot += IdleMotion.window(state.idleTicks + 60.0F, 150.0F, 9.0F, 4.5F) * 0.5F;
+
+        float still = (1.0F - Math.min(1.0F, state.walkAnimationSpeed)) * (1.0F - state.pose);
+        float sniff = IdleMotion.window(state.idleTicks, 320.0F, 80.0F, 14.0F) * still;
+        this.head.y += sniff * 2.0F;
+        this.head.xRot += sniff * (0.45F + Mth.sin(state.ageInTicks * 0.9F) * 0.05F);
     }
 
     /** Se para sobre las patas traseras y empuja el tronco con las delanteras, una y otra vez. */

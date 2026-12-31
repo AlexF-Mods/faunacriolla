@@ -1,5 +1,6 @@
 package io.github.alexf6.faunacriolla.client.renderer;
 
+import io.github.alexf6.faunacriolla.logic.IdleMotion;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
@@ -63,6 +64,7 @@ public class FolkMobRenderer<T extends Mob, M extends EntityModel<FolkRenderStat
     @Override
     public void extractRenderState(T entity, FolkRenderState state, float partialTick) {
         super.extractRenderState(entity, state, partialTick);
+        state.idleTicks = IdleMotion.desync(state.ageInTicks, entity.getId());
         state.variant = 0;
         state.sitting = false;
         state.angry = entity.isAggressive();

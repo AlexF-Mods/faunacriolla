@@ -6,6 +6,8 @@ import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
  * Estado de renderizado compartido para los mobs del mod con propiedades semánticas explícitas.
  */
 public class FolkRenderState extends LivingEntityRenderState {
+    /** Edad en ticks, desfasada en cada animal, para los gestos de reposo. */
+    public float idleTicks;
     public int variant = 0;
     public boolean sitting = false;
     /** Persiguiendo o atacando. */

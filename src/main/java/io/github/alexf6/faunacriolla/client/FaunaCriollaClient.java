@@ -75,7 +75,9 @@ public class FaunaCriollaClient implements ClientModInitializer {
                 (entity, state) -> state.pose = entity.rearAmount(Mth.frac(state.ageInTicks))
         ));
         EntityRendererRegistry.register(ModEntities.CONDOR, ctx -> new FolkMobRenderer<>(
-                ctx, new CondorModel(ctx.bakeLayer(CondorModel.LAYER)), 0.55F, CONDOR_TEX
+                ctx, new CondorModel(ctx.bakeLayer(CondorModel.LAYER)), 0.55F,
+                state -> CONDOR_TEX,
+                (entity, state) -> state.pose = entity.wingSpread(Mth.frac(state.ageInTicks))
         ));
         EntityRendererRegistry.register(ModEntities.RANA_DARDO, ctx -> new FolkMobRenderer<>(
                 ctx, new RanaDardoModel(ctx.bakeLayer(RanaDardoModel.LAYER)), 0.25F,

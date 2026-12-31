@@ -16,6 +16,7 @@
 - Alias de los ids antiguos y copia de la configuración antigua: los mundos existentes no pierden nada.
 
 ### Cambiado
+- Animaciones más vivas: la rana salta y parpadea, el cóndor planea, aletea a ratos y pliega las alas en tierra, y el chigüiro y el oso respiran, mueven las orejas y bajan la cabeza a comer u olfatear.
 - El logro de observar todos los animales pide ahora los trece. A quien ya lo tenía le faltarán los cinco nuevos.
 - Texturas nuevas del chigüiro, el oso de anteojos, el cóndor y las tres ranas, y un huevo distinto para cada uno.
 
