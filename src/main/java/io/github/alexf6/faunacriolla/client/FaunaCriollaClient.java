@@ -67,7 +67,10 @@ public class FaunaCriollaClient implements ClientModInitializer {
         EntityRendererRegistry.register(ModEntities.CHIGUIRO, ctx -> new FolkMobRenderer<>(
                 ctx, new ChiguiroModel(ctx.bakeLayer(ChiguiroModel.LAYER)), 0.55F,
                 state -> CHIGUIRO_TEX,
-                (entity, state) -> state.sitting = entity.isInSittingPose()
+                (entity, state) -> {
+                    state.sitting = entity.isInSittingPose();
+                    state.pose = entity.danceAmount(Mth.frac(state.ageInTicks));
+                }
         ));
         EntityRendererRegistry.register(ModEntities.OSO_ANTEOJOS, ctx -> new FolkMobRenderer<>(
                 ctx, new OsoAnteojosModel(ctx.bakeLayer(OsoAnteojosModel.LAYER)), 0.8F,

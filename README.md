@@ -2,7 +2,7 @@
 
 Fabric, Minecraft 26.3, Java 25. Fauna nativa colombiana. Hay que tenerlo en cliente y servidor.
 
-- **Chigüiro (`chiguiro`)**: pacífico, en ríos, playas y manglares. Se domestica con caña de azúcar, sandía o manzana, se sienta o sigue a su dueño e irradia Regeneración leve.
+- **Chigüiro (`chiguiro`)**: pacífico, en ríos, playas y manglares. Se domestica con caña de azúcar, sandía o manzana, se sienta o sigue a su dueño e irradia Regeneración leve. **Si oye un picó o un tocadiscos, se acerca y baila en dos patas.**
 - **Oso de anteojos (`oso_anteojos`)**: neutral, en montañas y laderas. Come bayas dulces, panales y bambú, y defiende a sus crías. Si lo alimentas a menos de 12 bloques de un árbol, **se para en dos patas y lo sacude**: hasta 64 hojas sueltan lo que darían al romperlas (brotes, palos, manzanas o lo que agregue otro mod), sin dañar el árbol, y un nido de abejas lleno suelta 3 panales sin enojarlas. Descansa un minuto entre sacudidas; en ese tiempo la comida sirve para criarlo. Los árboles de hojas puestas a mano no cuentan.
 - **Cóndor de los Andes (`condor`)**: planea en círculos sobre las cumbres y muda **plumas de cóndor**, que reparan élitros con clic derecho y sirven para fabricar flechas.
 - **Rana dardo venenosa (`rana_dardo`)**: selvas, tres colores. Envenena al contacto sin sigilo. Con un frasco se le extrae **toxina** y con una flecha se impregna un **dardo tóxico**.

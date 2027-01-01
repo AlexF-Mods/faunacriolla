@@ -30,6 +30,8 @@ public final class ModTags {
     /** Plantas cuyo fruto maduro se recoge con clic derecho sin romperlas. Los cultivos y el cacao no hacen falta aquí. */
     public static final TagKey<Block> MONO_PICKS = block("mono_picks");
     public static final TagKey<Block> COLIBRI_FLOWERS = block("colibri_flowers");
+    /** Lo que pone a bailar al chigüiro cuando suena. */
+    public static final TagKey<Block> MUSIC_PLAYERS = block("music_players");
 
     private ModTags() {
     }

@@ -1,0 +1,25 @@
+{
+  "parent": "faunacriolla:see_chiguiro",
+  "display": {
+    "icon": {
+      "id": "minecraft:jukebox"
+    },
+    "title": {
+      "translate": "advancements.faunacriolla.dance_chiguiro.title"
+    },
+    "description": {
+      "translate": "advancements.faunacriolla.dance_chiguiro.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

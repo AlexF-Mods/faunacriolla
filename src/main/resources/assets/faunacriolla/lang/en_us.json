@@ -130,5 +130,7 @@
   "subtitles.faunacriolla.rana_dardo.hurt": "Dart frog hurts",
   "subtitles.faunacriolla.rana_dardo.death": "Dart frog dies",
   "advancements.faunacriolla.feed_oso_anteojos.title": "Shake It Down",
-  "advancements.faunacriolla.feed_oso_anteojos.description": "Feed a spectacled bear next to a tree so it shakes it for you"
+  "advancements.faunacriolla.feed_oso_anteojos.description": "Feed a spectacled bear next to a tree so it shakes it for you",
+  "advancements.faunacriolla.dance_chiguiro.title": "Capybara Party",
+  "advancements.faunacriolla.dance_chiguiro.description": "Play music near a capybara"
 }

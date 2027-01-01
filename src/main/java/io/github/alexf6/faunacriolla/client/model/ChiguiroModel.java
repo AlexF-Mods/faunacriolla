@@ -75,7 +75,9 @@ public class ChiguiroModel extends EntityModel<FolkRenderState> {
         super.setupAnim(state);
         this.head.xRot += state.xRot * Mth.DEG_TO_RAD;
         this.head.yRot += state.yRot * Mth.DEG_TO_RAD;
-        if (state.sitting) {
+        if (state.pose > 0.0F) {
+            dance(state, state.pose);
+        } else if (state.sitting) {
             sit(state);
         } else {
             walk(state);
@@ -114,5 +116,41 @@ public class ChiguiroModel extends EntityModel<FolkRenderState> {
         float nap = IdleMotion.window(state.idleTicks, 300.0F, 160.0F, 45.0F);
         this.head.xRot += nap * 0.35F + Mth.sin(state.idleTicks * 0.08F) * 0.03F;
         this.head.y += nap;
+    }
+
+    /**
+     * De pie sobre las patas de atrás: caderas a un lado y a otro, brazos que se turnan en alto y, cada pocos compases,
+     * una vuelta entera. {@code up} va de 0 (a cuatro patas) a 1.
+     */
+    private void dance(FolkRenderState state, float up) {
+        float beat = state.idleTicks * 0.32F;
+        float sway = Mth.sin(beat);
+        float bounce = Math.abs(Mth.cos(beat));
+        this.body.xRot -= up * 1.35F;
+        this.body.y -= up * (1.5F + bounce * 0.9F);
+        this.body.zRot += up * sway * 0.16F;
+        this.head.y -= up * (6.5F + bounce * 0.9F);
+        this.head.z += up * 4.5F;
+        this.head.x += up * sway * 1.6F;
+        this.head.zRot -= up * sway * 0.28F;
+        this.head.xRot += up * (Mth.cos(beat * 2.0F) * 0.12F);
+        raise(this.frontRightLeg, up, -1.0F, sway, bounce);
+        raise(this.frontLeftLeg, up, 1.0F, sway, bounce);
+        this.backRightLeg.z -= up * 4.0F;
+        this.backLeftLeg.z -= up * 4.0F;
+        this.backRightLeg.y -= up * Math.max(0.0F, sway) * 1.6F;
+        this.backLeftLeg.y -= up * Math.max(0.0F, -sway) * 1.6F;
+        float turn = IdleMotion.window(state.idleTicks, 157.0F, 22.0F, 11.0F);
+        float side = state.idleTicks % 157.0F < 11.0F ? turn * 0.5F : 1.0F - turn * 0.5F;
+        this.root.yRot += turn > 0.0F ? up * side * Mth.TWO_PI : 0.0F;
+    }
+
+    private static void raise(ModelPart arm, float up, float side, float sway, float bounce) {
+        float high = 0.5F + 0.5F * sway * side;
+        arm.y -= up * (9.5F + bounce * 0.9F);
+        arm.z -= up * 0.6F;
+        arm.x += up * (side * 1.4F + sway * 1.0F);
+        arm.xRot -= up * 0.6F;
+        arm.zRot -= up * side * (0.7F + high * 1.7F);
     }
 }

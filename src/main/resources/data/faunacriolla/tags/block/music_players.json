@@ -1,0 +1,9 @@
+{
+  "values": [
+    "minecraft:jukebox",
+    {
+      "id": "musicacriolla:pico",
+      "required": false
+    }
+  ]
+}

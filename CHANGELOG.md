@@ -3,6 +3,8 @@
 ## [1.0.0] - Sin publicar
 
 ### Añadido
+- El chigüiro baila en dos patas cuando suena cerca un tocadiscos o un picó (`musicacriolla`). Los bloques que lo animan están en la etiqueta `faunacriolla:music_players`. Tiene un logro nuevo.
+- El mono capuchino, el tucán y la rana dardo se mecen al ritmo del picó.
 - El oso de anteojos, bien alimentado, sacude el árbol más cercano y tira brotes, palos, fruta y panales. Tiene un logro nuevo.
 - Sonidos propios para el chigüiro, el oso de anteojos, el cóndor y la rana dardo, que usaban los de otros animales del juego.
 - Mono capuchino, piraña, anaconda, oso hormiguero y colibrí, cada uno con su utilidad y sonidos propios.

@@ -1,9 +1,16 @@
 package io.github.alexf6.faunacriolla.entity;
 
-import io.github.alexf6.faunacriolla.ModSounds;
 import io.github.alexf6.faunacriolla.FaunaCriollaConfig;
+import io.github.alexf6.faunacriolla.FaunaCriollaMod;
+import io.github.alexf6.faunacriolla.ModSounds;
+import io.github.alexf6.faunacriolla.logic.Smooth;
+import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -38,7 +45,14 @@ import java.util.List;
  */
 public class ChiguiroEntity extends CompanionAnimal {
 
+    private static final EntityDataAccessor<Boolean> DATA_DANCING =
+            SynchedEntityData.defineId(ChiguiroEntity.class, EntityDataSerializers.BOOLEAN);
+    private static final double PARTY_RANGE = 12.0;
+    private static final String PARTY_ADVANCEMENT = "dance_chiguiro";
+
     private int auraTickCounter = 0;
+    /** Cuánto se ha levantado a bailar; solo para dibujarlo. */
+    private final Smooth dance = new Smooth(10);
 
     public ChiguiroEntity(EntityType<? extends TamableAnimal> entityType, Level level) {
         super(entityType, level, 3);
@@ -60,9 +74,50 @@ public class ChiguiroEntity extends CompanionAnimal {
         this.goalSelector.addGoal(4, new TemptGoal(this, 1.15, this::isFood, false));
         this.goalSelector.addGoal(5, new FollowOwnerGoal(this, 1.1, 6.0F, 2.0F));
         this.goalSelector.addGoal(6, new FollowParentGoal(this, 1.05));
+        this.goalSelector.addGoal(6, new DanceGoal(this));
         this.goalSelector.addGoal(7, new RandomStrollGoal(this, 0.9));
         this.goalSelector.addGoal(8, new LookAtPlayerGoal(this, Player.class, 7.0F));
         this.goalSelector.addGoal(9, new RandomLookAroundGoal(this));
+    }
+
+    @Override
+    protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(DATA_DANCING, false);
+    }
+
+    public boolean isDancing() {
+        return entityData.get(DATA_DANCING);
+    }
+
+    void setDancing(boolean dancing) {
+        if (dancing == isDancing()) {
+            return;
+        }
+        entityData.set(DATA_DANCING, dancing);
+        if (dancing && level() instanceof ServerLevel level) {
+            level.sendParticles(ParticleTypes.NOTE, getX(), getY() + 1.4, getZ(), 3, 0.4, 0.2, 0.4, 1.0);
+            for (ServerPlayer player : level.getPlayers(near -> distanceToSqr(near) < PARTY_RANGE * PARTY_RANGE)) {
+                AdvancementHolder party = level.getServer().getAdvancements()
+                        .get(FaunaCriollaMod.id(PARTY_ADVANCEMENT));
+                if (party != null) {
+                    player.getAdvancements().award(party, "done");
+                }
+            }
+        }
+    }
+
+    @Override
+    public void tick() {
+        super.tick();
+        if (level().isClientSide()) {
+            dance.tick(isDancing());
+        }
+    }
+
+    /** Paso de cuatro patas (0) a bailar de pie (1). */
+    public float danceAmount(float partialTick) {
+        return dance.at(partialTick);
     }
 
     @Override
